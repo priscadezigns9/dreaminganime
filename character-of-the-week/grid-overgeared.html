@@ -1,0 +1,407 @@
+<!doctype html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Dreaming Anime" name="author"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Inter:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  <style id="character-homepage-world-design">
+   :root{--profile-orange:#ff7800;--profile-edge:#ffffff75;--profile-panel:linear-gradient(125deg,rgba(62,61,64,.56),rgba(12,12,16,.76))}
+.character-world{position:relative;isolation:isolate;overflow:hidden;background-color:#100f13!important;background-image:linear-gradient(90deg,rgba(8,8,9,.55),rgba(8,8,9,.22) 50%,rgba(8,8,9,.52)),url('/assets/follow-the-spark/anime-scene-01.webp')!important;background-position:center top!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;min-height:100vh;padding:0 0 clamp(56px,8vw,100px)}
+.character-world .world-art{position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,#08080991,#08080925 50%,#08080969),url('/assets/follow-the-spark/anime-scene-01.webp') center top / auto 100% no-repeat;background-attachment:scroll;filter:brightness(.82)}
+.character-world .art-one{top:0;height:24%;background-image:linear-gradient(90deg,#08080946,#08080921 60%,#08080956),url('/assets/follow-the-spark/anime-scene-01.webp');mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
+.character-world .art-two{top:19%;height:23%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-02.webp');mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent)}
+.character-world .art-three{top:38%;height:23%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-03.webp');mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent)}
+.character-world .art-four{top:57%;height:23%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-04.webp');mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent)}
+.character-world .art-five{top:76%;height:24%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-05.webp');mask-image:linear-gradient(to bottom,transparent,#000 16%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%)}
+.character-world::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(180deg,#08080900 1%,#08080959 22%,#08080933 50%,#0808097a 85%,#08080933 100%)}
+.character-world .stage,.character-world .profile-stage{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding-left:clamp(22px,6vw,82px);padding-right:clamp(22px,6vw,82px)}
+.character-world .character-hero{padding-top:clamp(118px,13vw,160px);padding-bottom:clamp(55px,7vw,90px)}
+.character-world .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.78fr);align-items:center;gap:clamp(30px,5vw,70px)}
+.character-world .meta,.character-world .eyebrow,.character-world .kicker{color:#ffb46e;font:800 .72rem/1.5 Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.character-world .character-hero .meta{margin:0 0 12px}
+.character-world h1{max-width:100%;margin:0 0 22px;color:#fff;font:italic 950 clamp(3.6rem,6.1vw,6.5rem)/.86 Inter,Arial,sans-serif;letter-spacing:-.06em;text-shadow:0 6px 24px #000b;overflow-wrap:anywhere}
+.character-world h2{color:#fff;font:italic 900 clamp(1.55rem,2.7vw,2.3rem)/1.03 Inter,Arial,sans-serif;letter-spacing:-.035em;margin:.35rem 0 1rem}
+.character-world h3{color:#fff;font:800 1.05rem/1.3 Inter,Arial,sans-serif;margin:1.15rem 0 .35rem}
+.character-world p{color:#f4f1ed;line-height:1.7}
+.character-world .lead{max-width:54ch;font-size:clamp(1rem,1.35vw,1.17rem);font-weight:650}
+.character-world .cover{margin:0;padding:0;overflow:hidden;background:rgba(8,8,9,.84);border:1px solid rgba(255,255,255,.48);border-radius:24px;box-shadow:0 15px 38px #0009;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.character-world .cover img{display:block;width:100%;height:auto;max-height:min(72vh,720px);object-fit:contain;background:#080809}
+.character-world .cover figcaption{padding:12px 16px;color:#e7e1da;font-size:.78rem}
+.character-world .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.character-world .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid #ff9b45;border-radius:999px;background:var(--profile-orange);color:#111!important;font-size:.78rem;font-weight:850;text-decoration:none;box-shadow:0 5px 18px #ff780044;transition:transform .2s ease,filter .2s ease}
+.character-world .button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.character-world .button.secondary{background:rgba(8,8,9,.58);color:#fff!important;border-color:#ffffff75}
+.character-world .answer,.character-world .profile-grid>.card,.character-world .block{border:1px solid var(--profile-edge);border-radius:24px;background:var(--profile-panel);box-shadow:0 12px 30px #0008,inset 0 1px 0 #ffffff47;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.character-world .answer{max-width:1136px;padding:clamp(22px,4vw,40px);margin-top:0;margin-bottom:clamp(24px,3vw,38px)}
+.character-world .answer h2{margin-top:.3rem}
+.character-world .answer p:last-child{margin-bottom:0}
+.character-world .profile-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(16px,2.4vw,28px);margin-top:0;margin-bottom:clamp(24px,3vw,38px)}
+.character-world .profile-grid>.card{padding:clamp(22px,3vw,34px);margin:0}
+.character-world .facts{padding-left:1.2rem;color:#f4f1ed;line-height:1.85}
+.character-world .facts li::marker{color:var(--profile-orange)}
+.character-world .block{padding:clamp(22px,4vw,40px);margin-top:clamp(20px,2.5vw,32px)}
+.character-world .block h2{margin-top:.25rem}
+.character-world .block p:last-child{margin-bottom:0}
+.character-world .block a:not(.button),.character-world .sources a{color:#ffb46e;text-decoration:underline;text-decoration-color:#ffb46e88;text-underline-offset:3px}
+.character-world .sources li{margin:.65rem 0;color:#f4f1ed}
+.character-world .notice{font-size:.86rem;color:#d0d7e1}
+.character-world footer{position:relative;z-index:1;max-width:1136px;margin:2rem auto 0;padding:26px clamp(22px,6vw,82px) 0;border-top:1px solid #ffffff40;color:#d0d7e1;font-size:.82rem}
+.character-world footer a{color:#ffb46e}
+@media(max-width:760px){.character-world .art-one{background-position:25% center}.character-world .world-art{background-position:35% center}.character-world .character-hero{padding-top:105px}.character-world .hero-grid,.character-world .profile-grid{grid-template-columns:1fr}.character-world .hero-grid{gap:24px}.character-world .character-hero h1{font-size:clamp(3.45rem,13vw,5.4rem)}.character-world .cover{width:min(100%,480px);margin:0 auto}.character-world .cover img{max-height:68vh}.character-world .answer,.character-world .block,.character-world .profile-grid>.card{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.character-world .button{transition:none}}
+
+.character-world>.world-art,.character-world::after{display:none!important}
+  </style>
+  <title>
+   Grid (Shin Youngwoo) Character Profile | Overgeared | Dreaming Anime
+  </title>
+  <meta content="noindex,nofollow" name="robots"/>
+  <meta content="Meet Grid, also known as Shin Youngwoo, the player at the heart of Overgeared. Explore the anime character through officially confirmed details and sources." name="description"/>
+  <meta content="Dreaming Anime" name="author"/>
+  <meta content="TT" name="geo.region"/>
+  <meta content="Trinidad and Tobago" name="geo.placename"/>
+  <link href="https://dreaminganime.com/character-of-the-week/grid-overgeared.html" rel="canonical"/>
+  <meta content="article" property="og:type"/>
+  <meta content="Grid (Shin Youngwoo) Character Profile | Overgeared | Dreaming Anime" property="og:title"/>
+  <meta content="Meet Grid, also known as Shin Youngwoo, the player at the heart of Overgeared. Explore the anime character through officially confirmed details and sources." property="og:description"/>
+  <meta content="https://dreaminganime.com/character-of-the-week/grid-overgeared.html" property="og:url"/>
+  <meta content="Dreaming Anime" property="og:site_name"/>
+  <meta content="https://dreaminganime.com/assets/character/grid-overgeared-cover.jpg" property="og:image"/>
+  <meta content="Official Overgeared anime key visual featuring Grid and the central cast" property="og:image:alt"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Grid (Shin Youngwoo) Character Profile | Overgeared | Dreaming Anime" name="twitter:title"/>
+  <meta content="Meet Grid, also known as Shin Youngwoo, the player at the heart of Overgeared. Explore the anime character through officially confirmed details and sources." name="twitter:description"/>
+  <meta content="https://dreaminganime.com/assets/character/grid-overgeared-cover.jpg" name="twitter:image"/>
+  <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"Article","headline":"Grid (Shin Youngwoo) Character Profile | Overgeared | Dreaming Anime","description":"Meet Grid, also known as Shin Youngwoo, the player at the heart of Overgeared. Explore the anime character through officially confirmed details and sources.","image":"https://dreaminganime.com/assets/character/grid-overgeared-cover.jpg","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"en","author":{"@type":"Organization","name":"Dreaming Anime","url":"https://dreaminganime.com/"},"publisher":{"@type":"Organization","name":"Dreaming Anime","url":"https://dreaminganime.com/"},"about":{"@type":"Person","name":"Grid","alternateName":"Shin Youngwoo","description":"The player known as Grid in the virtual reality game Satisfy."},"mentions":{"@type":"TVSeries","name":"Overgeared"},"citation":["https://www.crunchyroll.com/news/latest/2026/9/19/overgeared-anime-protagonist-grid-character-trailer","https://www.crunchyroll.com/news/latest/2026/8/19/overgeared-anime-october-2-release-date-trailer-key-visual","https://www.youtube.com/watch?v=yTkd8HIGjig"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://dreaminganime.com/character-of-the-week/grid-overgeared.html"}}
+  </script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Inter:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  <link href="/assets/follow-the-spark/homepage-live.css?v=32" rel="stylesheet"/>
+  <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Grid’s real name?","acceptedAnswer":{"@type":"Answer","text":"Grid is the in-game name of Shin Youngwoo."}},{"@type":"Question","name":"What is Grid’s class in Overgeared?","acceptedAnswer":{"@type":"Answer","text":"The official synopsis says he discovers a tome containing the lost knowledge of legendary blacksmith Pagma. It resets his levels and opens a craft-focused path; this profile sticks to the details confirmed in the cited anime announcement."}},{"@type":"Question","name":"Who voices Grid in the Overgeared anime?","acceptedAnswer":{"@type":"Answer","text":"Tatsumaru Tachibana voices Grid in Japanese."}},{"@type":"Question","name":"When did the Overgeared anime premiere?","acceptedAnswer":{"@type":"Answer","text":"Crunchyroll’s announcement gives October 2, 2026, for the Japanese television premiere. It also says Crunchyroll streams the anime worldwide as it airs."}}]}
+  </script>
+ </head>
+ <body>
+  <header class="nav">
+   <a class="brand" href="/">
+    <img alt="Dreaming Anime" src="/logos/dreaming-anime-logo-round.png"/>
+   </a>
+   <nav aria-label="Main navigation" class="navlinks">
+    <a href="/">
+     Home
+    </a>
+    <a href="/review/">
+     Reviews
+    </a>
+    <a href="/blog/">
+     Blog
+    </a>
+    <details class="products-nav">
+     <summary>
+      Products ▾
+     </summary>
+     <div class="products-dropdown">
+      <a href="/dreamers-collection/">
+       Collection
+      </a>
+      <a href="/quiz/">
+       Quiz
+      </a>
+      <a href="/wallpapers/">
+       Wallpapers
+      </a>
+     </div>
+    </details>
+    <a href="/music/">
+     Music
+    </a>
+    <a href="/manga/">
+     Manga
+    </a>
+    <a href="https://www.reddit.com/r/anime/" rel="noopener noreferrer" target="_blank">
+     Community
+    </a>
+    <a href="/shop/">
+     Shop
+    </a>
+   </nav>
+   <button aria-controls="menu" aria-expanded="false" class="menu-toggle" type="button">
+    Menu ☰
+   </button>
+   <nav aria-label="Quick links" class="menu" hidden="" id="menu">
+    <a href="/">
+     Home
+    </a>
+    <a href="/review/">
+     Reviews
+    </a>
+    <a href="/blog/">
+     Blog
+    </a>
+    <details class="mobile-products">
+     <summary>
+      Products ▾
+     </summary>
+     <a href="/dreamers-collection/">
+      Collection
+     </a>
+     <a href="/quiz/">
+      Quiz
+     </a>
+     <a href="/wallpapers/">
+      Wallpapers
+     </a>
+    </details>
+    <a href="/music/">
+     Music
+    </a>
+    <a href="/manga/">
+     Manga
+    </a>
+    <a href="https://www.reddit.com/r/anime/" rel="noopener noreferrer" target="_blank">
+     Community
+    </a>
+    <a href="/shop/">
+     Shop
+    </a>
+   </nav>
+  </header>
+  <main class="world character-world" id="character-of-the-week">
+   <div aria-hidden="true" class="world-art art-one">
+   </div>
+   <div aria-hidden="true" class="world-art art-two">
+   </div>
+   <div aria-hidden="true" class="world-art art-three">
+   </div>
+   <div aria-hidden="true" class="world-art art-four">
+   </div>
+   <div aria-hidden="true" class="world-art art-five">
+   </div>
+   <header class="character-hero stage">
+    <div class="eyebrow">
+     Character of the Week · 28 NOV 2026
+    </div>
+    <div class="hero-grid">
+     <div>
+      <p class="meta">
+       OVERGEARED
+      </p>
+      <h1>
+       Grid
+      </h1>
+      <p class="lead">
+       Inside the virtual world of Satisfy, the player Shin Youngwoo becomes known as Grid. A rough start and an extraordinary discovery put him on a path where persistence, craft and the gear he creates can change what seems possible.
+      </p>
+      <div class="actions">
+       <a class="button" href="#character-file">
+        Read the character file
+       </a>
+       <a class="button secondary" href="https://www.youtube.com/watch?v=yTkd8HIGjig" rel="noopener noreferrer" target="_blank">
+        Watch Grid’s official character trailer ↗
+       </a>
+       <a class="button secondary" href="archive.html">
+        Character archive
+       </a>
+      </div>
+     </div>
+     <figure class="cover">
+      <img alt="Official Overgeared anime key visual featuring Grid and the central cast" fetchpriority="high" height="1320" src="../assets/character/grid-overgeared-cover.jpg" width="857"/>
+      <figcaption>
+       Official Overgeared anime key visual · PONY CANYON, via Crunchyroll News.
+      </figcaption>
+     </figure>
+    </div>
+   </header>
+   <section aria-labelledby="quick-answer" class="answer profile-stage">
+    <p class="kicker">
+     Quick answer
+    </p>
+    <h2 id="quick-answer">
+     Who is Grid?
+    </h2>
+    <p>
+     Grid is the in-game name of Shin Youngwoo, the protagonist of
+     <em>
+      Overgeared
+     </em>
+     . He enters the virtual reality game Satisfy as an underachieving player struggling with debt in real life. After finding a tome containing the lost knowledge of a legendary blacksmith, he is forced to start over at level one, but gains access to a rare craft-focused path.
+    </p>
+    <p class="sources">
+     <strong>
+      Official sources:
+     </strong>
+     <a href="https://www.crunchyroll.com/news/latest/2026/9/19/overgeared-anime-protagonist-grid-character-trailer" rel="noopener noreferrer" target="_blank">
+      Grid character trailer · Crunchyroll News
+     </a>
+     ·
+     <a href="https://www.crunchyroll.com/news/latest/2026/8/19/overgeared-anime-october-2-release-date-trailer-key-visual" rel="noopener noreferrer" target="_blank">
+      Premiere date and anime details · Crunchyroll News
+     </a>
+    </p>
+   </section>
+   <section class="profile-grid profile-stage" id="character-file">
+    <article class="card">
+     <p class="eyebrow">
+      Character file
+     </p>
+     <h2>
+      Starting over in Satisfy
+     </h2>
+     <p>
+      Before he is Grid, Shin Youngwoo is a player who has spent years with little to show for it. The official series synopsis describes him as a struggling worker weighed down by loans, and as a gamer his progress in Satisfy is just as frustrating.
+     </p>
+     <p>
+      His turning point comes when he discovers a book containing the lost knowledge of the legendary blacksmith Pagma. The discovery resets his levels, but it also gives him a new way to build power: learning to make valuable equipment instead of relying on the usual path.
+     </p>
+     <p>
+      That premise makes Grid’s appeal about more than collecting powerful items. His story starts with a setback, then asks what he can create from it.
+     </p>
+    </article>
+    <aside class="card">
+     <p class="eyebrow">
+      Confirmed details
+     </p>
+     <h2>
+      At a glance
+     </h2>
+     <ul class="facts">
+      <li>
+       <strong>
+        Series:
+       </strong>
+       <em>
+        Overgeared
+       </em>
+      </li>
+      <li>
+       <strong>
+        Real name:
+       </strong>
+       Shin Youngwoo
+      </li>
+      <li>
+       <strong>
+        In-game name:
+       </strong>
+       Grid
+      </li>
+      <li>
+       <strong>
+        Game:
+       </strong>
+       Satisfy, a virtual reality MMORPG
+      </li>
+      <li>
+       <strong>
+        Turning point:
+       </strong>
+       He finds a tome with the lost knowledge of legendary blacksmith Pagma
+      </li>
+      <li>
+       <strong>
+        Japanese voice:
+       </strong>
+       Tatsumaru Tachibana
+      </li>
+      <li>
+       <strong>
+        Anime premiere:
+       </strong>
+       October 2, 2026 in Japan
+      </li>
+     </ul>
+     <p class="notice">
+      The voice credit and character introduction are confirmed in Crunchyroll’s character-trailer report; the synopsis details are from its premiere announcement.
+     </p>
+    </aside>
+   </section>
+   <section class="block profile-stage">
+    <p class="eyebrow">
+     Character reading
+    </p>
+    <h2>
+     What it means to build your own way forward
+    </h2>
+    <p>
+     Grid’s starting point is deliberately unglamorous: he is behind in the game and struggling outside it. The blacksmith discovery changes his possibilities, but it does not erase the reset or make mastery automatic. The character’s hook is the gap between the player who keeps falling short and the maker who can turn knowledge into something useful.
+    </p>
+    <p class="notice">
+     This is Dreaming Anime’s interpretation of the officially published premise, not a claim about audience consensus or a firsthand review of the series.
+    </p>
+   </section>
+   <section aria-labelledby="faq-heading" class="block faq profile-stage">
+    <p class="eyebrow">
+     Quick answers
+    </p>
+    <h2 id="faq-heading">
+     Grid FAQ
+    </h2>
+    <h3>
+     What is Grid’s real name?
+    </h3>
+    <p>
+     Grid is the in-game name of Shin Youngwoo.
+    </p>
+    <h3>
+     What is Grid’s class in Overgeared?
+    </h3>
+    <p>
+     The official synopsis says he discovers a tome containing the lost knowledge of legendary blacksmith Pagma. It resets his levels and opens a craft-focused path; this profile sticks to the details confirmed in the cited anime announcement.
+    </p>
+    <h3>
+     Who voices Grid in the Overgeared anime?
+    </h3>
+    <p>
+     Tatsumaru Tachibana voices Grid in Japanese.
+    </p>
+    <h3>
+     When did the Overgeared anime premiere?
+    </h3>
+    <p>
+     Crunchyroll’s announcement gives October 2, 2026, for the Japanese television premiere. It also says Crunchyroll streams the anime worldwide as it airs.
+    </p>
+   </section>
+   <section class="block profile-stage">
+    <p class="eyebrow">
+     Official sources
+    </p>
+    <h2>
+     Read and watch
+    </h2>
+    <ul class="sources">
+     <li>
+      <a href="https://www.crunchyroll.com/news/latest/2026/9/19/overgeared-anime-protagonist-grid-character-trailer" rel="noopener noreferrer" target="_blank">
+       Grid character trailer and introduction · Crunchyroll News
+      </a>
+     </li>
+     <li>
+      <a href="https://www.crunchyroll.com/news/latest/2026/8/19/overgeared-anime-october-2-release-date-trailer-key-visual" rel="noopener noreferrer" target="_blank">
+       Premiere date, key visual and series synopsis · Crunchyroll News
+      </a>
+     </li>
+     <li>
+      <a href="https://www.youtube.com/watch?v=yTkd8HIGjig" rel="noopener noreferrer" target="_blank">
+       Official Grid character PV · PONY CANYON anime
+      </a>
+     </li>
+    </ul>
+    <p class="notice">
+     This character profile is based on the linked official anime materials. It is a source-informed introduction, not a firsthand review.
+    </p>
+   </section>
+  </main>
+  <footer>
+   Dreaming Anime · Character culture, story analysis, and watch discovery ·
+   <a href="archive.html">
+    Character archive
+   </a>
+  </footer>
+  <script id="homepage-nav-behavior">
+   (()=>{const b=document.querySelector('header.nav .menu-toggle'),m=document.querySelector('header.nav .menu');if(!b||!m)return;b.addEventListener('click',()=>{const open=m.hidden;b.setAttribute('aria-expanded',String(open));m.hidden=!open});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded','false')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){m.hidden=true;b.setAttribute('aria-expanded','false')}})})();
+  </script>
+ </body>
+</html>
