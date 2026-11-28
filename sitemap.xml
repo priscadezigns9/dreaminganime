@@ -789,7 +789,6 @@
 </url>
 <url>
 <loc>https://dreaminganime.com/character-of-the-week/archive.html</loc>
-    <loc>https://dreaminganime.com/character-of-the-week/grid-overgeared.html</loc>
 <lastmod>2026-10-17</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
@@ -1666,4 +1665,10 @@
 <loc>https://dreaminganime.com/wallpapers/hinata-moonlit-collection.html</loc>
 <lastmod>2026-10-26</lastmod>
 </url>
-<url><loc>https://dreaminganime.com/review/Assassination-Classroom/</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url></urlset>
+<url><loc>https://dreaminganime.com/review/Assassination-Classroom/</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url><url>
+<loc>https://dreaminganime.com/character-of-the-week/grid-overgeared.html</loc>
+<lastmod>2026-11-28</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+</urlset>
