@@ -1,0 +1,409 @@
+<!doctype html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Dreaming Anime" name="author"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Inter:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  <style id="character-homepage-world-design">
+   :root{--profile-orange:#ff7800;--profile-edge:#ffffff75;--profile-panel:linear-gradient(125deg,rgba(62,61,64,.56),rgba(12,12,16,.76))}
+.character-world{position:relative;isolation:isolate;overflow:hidden;background-color:#100f13!important;background-image:linear-gradient(90deg,rgba(8,8,9,.55),rgba(8,8,9,.22) 50%,rgba(8,8,9,.52)),url('/assets/follow-the-spark/anime-scene-01.webp')!important;background-position:center top!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;min-height:100vh;padding:0 0 clamp(56px,8vw,100px)}
+.character-world .world-art{position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,#08080991,#08080925 50%,#08080969),url('/assets/follow-the-spark/anime-scene-01.webp') center top / auto 100% no-repeat;background-attachment:scroll;filter:brightness(.82)}
+.character-world .art-one{top:0;height:24%;background-image:linear-gradient(90deg,#08080946,#08080921 60%,#08080956),url('/assets/follow-the-spark/anime-scene-01.webp');mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
+.character-world .art-two{top:19%;height:23%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-02.webp');mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent)}
+.character-world .art-three{top:38%;height:23%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-03.webp');mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent)}
+.character-world .art-four{top:57%;height:23%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-04.webp');mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent)}
+.character-world .art-five{top:76%;height:24%;background-image:linear-gradient(90deg,#08080960,#08080930),url('/assets/follow-the-spark/anime-scene-05.webp');mask-image:linear-gradient(to bottom,transparent,#000 16%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%)}
+.character-world::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(180deg,#08080900 1%,#08080959 22%,#08080933 50%,#0808097a 85%,#08080933 100%)}
+.character-world .stage,.character-world .profile-stage{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding-left:clamp(22px,6vw,82px);padding-right:clamp(22px,6vw,82px)}
+.character-world .character-hero{padding-top:clamp(118px,13vw,160px);padding-bottom:clamp(55px,7vw,90px)}
+.character-world .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.78fr);align-items:center;gap:clamp(30px,5vw,70px)}
+.character-world .meta,.character-world .eyebrow,.character-world .kicker{color:#ffb46e;font:800 .72rem/1.5 Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.character-world .character-hero .meta{margin:0 0 12px}
+.character-world h1{max-width:100%;margin:0 0 22px;color:#fff;font:italic 950 clamp(3.6rem,6.1vw,6.5rem)/.86 Inter,Arial,sans-serif;letter-spacing:-.06em;text-shadow:0 6px 24px #000b;overflow-wrap:anywhere}
+.character-world h2{color:#fff;font:italic 900 clamp(1.55rem,2.7vw,2.3rem)/1.03 Inter,Arial,sans-serif;letter-spacing:-.035em;margin:.35rem 0 1rem}
+.character-world h3{color:#fff;font:800 1.05rem/1.3 Inter,Arial,sans-serif;margin:1.15rem 0 .35rem}
+.character-world p{color:#f4f1ed;line-height:1.7}
+.character-world .lead{max-width:54ch;font-size:clamp(1rem,1.35vw,1.17rem);font-weight:650}
+.character-world .cover{margin:0;padding:0;overflow:hidden;background:rgba(8,8,9,.84);border:1px solid rgba(255,255,255,.48);border-radius:24px;box-shadow:0 15px 38px #0009;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.character-world .cover img{display:block;width:100%;height:auto;max-height:min(72vh,720px);object-fit:contain;background:#080809}
+.character-world .cover figcaption{padding:12px 16px;color:#e7e1da;font-size:.78rem}
+.character-world .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.character-world .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid #ff9b45;border-radius:999px;background:var(--profile-orange);color:#111!important;font-size:.78rem;font-weight:850;text-decoration:none;box-shadow:0 5px 18px #ff780044;transition:transform .2s ease,filter .2s ease}
+.character-world .button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.character-world .button.secondary{background:rgba(8,8,9,.58);color:#fff!important;border-color:#ffffff75}
+.character-world .answer,.character-world .profile-grid>.card,.character-world .block{border:1px solid var(--profile-edge);border-radius:24px;background:var(--profile-panel);box-shadow:0 12px 30px #0008,inset 0 1px 0 #ffffff47;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.character-world .answer{max-width:1136px;padding:clamp(22px,4vw,40px);margin-top:0;margin-bottom:clamp(24px,3vw,38px)}
+.character-world .answer h2{margin-top:.3rem}
+.character-world .answer p:last-child{margin-bottom:0}
+.character-world .profile-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(16px,2.4vw,28px);margin-top:0;margin-bottom:clamp(24px,3vw,38px)}
+.character-world .profile-grid>.card{padding:clamp(22px,3vw,34px);margin:0}
+.character-world .facts{padding-left:1.2rem;color:#f4f1ed;line-height:1.85}
+.character-world .facts li::marker{color:var(--profile-orange)}
+.character-world .block{padding:clamp(22px,4vw,40px);margin-top:clamp(20px,2.5vw,32px)}
+.character-world .block h2{margin-top:.25rem}
+.character-world .block p:last-child{margin-bottom:0}
+.character-world .block a:not(.button),.character-world .sources a{color:#ffb46e;text-decoration:underline;text-decoration-color:#ffb46e88;text-underline-offset:3px}
+.character-world .sources li{margin:.65rem 0;color:#f4f1ed}
+.character-world .notice{font-size:.86rem;color:#d0d7e1}
+.character-world footer{position:relative;z-index:1;max-width:1136px;margin:2rem auto 0;padding:26px clamp(22px,6vw,82px) 0;border-top:1px solid #ffffff40;color:#d0d7e1;font-size:.82rem}
+.character-world footer a{color:#ffb46e}
+@media(max-width:760px){.character-world .art-one{background-position:25% center}.character-world .world-art{background-position:35% center}.character-world .character-hero{padding-top:105px}.character-world .hero-grid,.character-world .profile-grid{grid-template-columns:1fr}.character-world .hero-grid{gap:24px}.character-world .character-hero h1{font-size:clamp(3.45rem,13vw,5.4rem)}.character-world .cover{width:min(100%,480px);margin:0 auto}.character-world .cover img{max-height:68vh}.character-world .answer,.character-world .block,.character-world .profile-grid>.card{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.character-world .button{transition:none}}
+
+.character-world>.world-art,.character-world::after{display:none!important}
+  </style>
+  <title>
+   Grid Cosplay Guide | Overgeared | Dreaming Anime
+  </title>
+  <meta content="noindex,nofollow" name="robots"/>
+  <meta content="A reference-led Grid cosplay guide using the dark hair and light-gray hooded look shown in the official Overgeared character trailer, with practical Amazon US outfit picks." name="description"/>
+  <meta content="Dreaming Anime" name="author"/>
+  <link href="https://dreaminganime.com/character-of-the-week/grid-overgeared-cosplay-guide.html" rel="canonical"/>
+  <meta content="article" property="og:type"/>
+  <meta content="Grid Cosplay Guide | Overgeared | Dreaming Anime" property="og:title"/>
+  <meta content="A reference-led Grid cosplay guide using the dark hair and light-gray hooded look shown in the official Overgeared character trailer, with practical Amazon US outfit picks." property="og:description"/>
+  <meta content="https://dreaminganime.com/character-of-the-week/grid-overgeared-cosplay-guide.html" property="og:url"/>
+  <meta content="Dreaming Anime" property="og:site_name"/>
+  <meta content="https://dreaminganime.com/assets/character/grid-overgeared-cover.jpg" property="og:image"/>
+  <meta content="Official Overgeared anime key visual featuring the ensemble cast" property="og:image:alt"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Grid Cosplay Guide | Overgeared | Dreaming Anime" name="twitter:title"/>
+  <meta content="A reference-led Grid cosplay guide using the dark hair and light-gray hooded look shown in the official Overgeared character trailer, with practical Amazon US outfit picks." name="twitter:description"/>
+  <meta content="https://dreaminganime.com/assets/character/grid-overgeared-cover.jpg" name="twitter:image"/>
+  <style id="grid-cosplay-product-cards">
+   .grid-cosplay-picks .amazon-grid,.grid-cosplay-guide .amazon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.grid-cosplay-picks .amazon-card,.grid-cosplay-guide .amazon-card{overflow:hidden;display:flex;flex-direction:column;border:1px solid #ffffff75;border-radius:20px;background:linear-gradient(125deg,rgba(62,61,64,.66),rgba(12,12,16,.82));box-shadow:0 8px 24px #0007}.grid-cosplay-picks .amazon-card>a:first-child,.grid-cosplay-guide .amazon-card>a:first-child{display:grid;place-items:center;min-height:220px;padding:14px;background:#fff}.grid-cosplay-picks .amazon-card img,.grid-cosplay-guide .amazon-card img{display:block;max-width:100%;width:auto;height:200px;object-fit:contain}.grid-cosplay-picks .amazon-card-copy,.grid-cosplay-guide .amazon-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:16px}.grid-cosplay-picks .amazon-card h3,.grid-cosplay-guide .amazon-card h3{margin:0 0 8px;font-size:1rem}.grid-cosplay-picks .amazon-card p,.grid-cosplay-guide .amazon-card p{font-size:.88rem}.grid-cosplay-picks .product-rating,.grid-cosplay-guide .product-rating{font-weight:800}.grid-cosplay-picks .amazon-card .button,.grid-cosplay-guide .amazon-card .button{margin-top:auto}.grid-cosplay-picks .availability-note,.grid-cosplay-guide .availability-note,.grid-cosplay-picks .affiliate-disclosure,.grid-cosplay-guide .affiliate-disclosure{font-size:.82rem;color:#d0d7e1}.grid-cosplay-guide .look-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid-cosplay-guide .look-card{padding:22px;border:1px solid #ffffff70;border-radius:20px;background:linear-gradient(125deg,rgba(62,61,64,.64),rgba(12,12,16,.78))}.grid-cosplay-guide .steps{padding-left:1.35rem;color:#f4f1ed;line-height:1.8}.grid-cosplay-guide .steps li{padding-left:.3rem;margin:.55rem 0}.grid-cosplay-guide .safety-note{border-left:3px solid #ff7800;padding-left:16px}@media(max-width:760px){.grid-cosplay-picks .amazon-grid,.grid-cosplay-guide .amazon-grid,.grid-cosplay-guide .look-grid{grid-template-columns:1fr}.grid-cosplay-picks .amazon-card,.grid-cosplay-guide .amazon-card{display:grid;grid-template-columns:minmax(100px,.68fr) minmax(0,1fr)}.grid-cosplay-picks .amazon-card>a:first-child,.grid-cosplay-guide .amazon-card>a:first-child{min-height:180px}.grid-cosplay-picks .amazon-card img,.grid-cosplay-guide .amazon-card img{height:150px}.grid-cosplay-picks .amazon-card-copy,.grid-cosplay-guide .amazon-card-copy{padding:13px}}@media(prefers-reduced-motion:reduce){.grid-cosplay-picks *, .grid-cosplay-guide *{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"Article","headline":"Grid Cosplay Guide | Overgeared | Dreaming Anime","description":"A reference-led Grid cosplay guide using the dark hair and light-gray hooded look shown in the official Overgeared character trailer, with practical Amazon US outfit picks.","image":"https://dreaminganime.com/assets/character/grid-overgeared-cover.jpg","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"en","author":{"@type":"Organization","name":"Dreaming Anime","url":"https://dreaminganime.com/"},"publisher":{"@type":"Organization","name":"Dreaming Anime","url":"https://dreaminganime.com/"},"about":{"@type":"Person","name":"Grid","alternateName":"Shin Youngwoo"},"mentions":{"@type":"TVSeries","name":"Overgeared"},"citation":["https://www.crunchyroll.com/news/latest/2026/9/19/overgeared-anime-protagonist-grid-character-trailer","https://www.youtube.com/watch?v=yTkd8HIGjig"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://dreaminganime.com/character-of-the-week/grid-overgeared-cosplay-guide.html"}}
+  </script>
+ </head>
+ <body>
+  <header class="nav">
+   <a class="brand" href="/">
+    <img alt="Dreaming Anime" src="/logos/dreaming-anime-logo-round.png"/>
+   </a>
+   <nav aria-label="Main navigation" class="navlinks">
+    <a href="/">
+     Home
+    </a>
+    <a href="/review/">
+     Reviews
+    </a>
+    <a href="/blog/">
+     Blog
+    </a>
+    <details class="products-nav">
+     <summary>
+      Products ▾
+     </summary>
+     <div class="products-dropdown">
+      <a href="/dreamers-collection/">
+       Collection
+      </a>
+      <a href="/quiz/">
+       Quiz
+      </a>
+      <a href="/wallpapers/">
+       Wallpapers
+      </a>
+     </div>
+    </details>
+    <a href="/music/">
+     Music
+    </a>
+    <a href="/manga/">
+     Manga
+    </a>
+    <a href="https://www.reddit.com/r/anime/" rel="noopener noreferrer" target="_blank">
+     Community
+    </a>
+    <a href="/shop/">
+     Shop
+    </a>
+   </nav>
+   <button aria-controls="menu" aria-expanded="false" class="menu-toggle" type="button">
+    Menu ☰
+   </button>
+   <nav aria-label="Quick links" class="menu" hidden="" id="menu">
+    <a href="/">
+     Home
+    </a>
+    <a href="/review/">
+     Reviews
+    </a>
+    <a href="/blog/">
+     Blog
+    </a>
+    <details class="mobile-products">
+     <summary>
+      Products ▾
+     </summary>
+     <a href="/dreamers-collection/">
+      Collection
+     </a>
+     <a href="/quiz/">
+      Quiz
+     </a>
+     <a href="/wallpapers/">
+      Wallpapers
+     </a>
+    </details>
+    <a href="/music/">
+     Music
+    </a>
+    <a href="/manga/">
+     Manga
+    </a>
+    <a href="https://www.reddit.com/r/anime/" rel="noopener noreferrer" target="_blank">
+     Community
+    </a>
+    <a href="/shop/">
+     Shop
+    </a>
+   </nav>
+  </header>
+  <main class="world character-world grid-cosplay-guide" id="grid-cosplay-guide">
+   <div aria-hidden="true" class="world-art art-one">
+   </div>
+   <div aria-hidden="true" class="world-art art-two">
+   </div>
+   <div aria-hidden="true" class="world-art art-three">
+   </div>
+   <div aria-hidden="true" class="world-art art-four">
+   </div>
+   <div aria-hidden="true" class="world-art art-five">
+   </div>
+   <header class="character-hero stage">
+    <div class="eyebrow">
+     Cosplay guide · Overgeared
+    </div>
+    <div class="hero-grid">
+     <div>
+      <p class="meta">
+       REFERENCE: OFFICIAL GRID CHARACTER TRAILER
+      </p>
+      <h1>
+       Grid Cosplay Guide
+      </h1>
+      <p class="lead">
+       Build a wearable version of Grid’s dark-haired, light-gray hoodie look from the official character trailer. The trailer shows a close view rather than a complete costume, so this guide separates visible details from practical choices for the rest of the outfit.
+      </p>
+      <div class="actions">
+       <a class="button" href="#build-the-look">
+        Build the look
+       </a>
+       <a class="button secondary" href="#amazon-picks">
+        Amazon picks
+       </a>
+       <a class="button secondary" href="grid-overgeared.html">
+        Back to Grid’s profile
+       </a>
+      </div>
+     </div>
+     <figure class="cover">
+      <img alt="Official Overgeared anime key visual used to identify the series" fetchpriority="high" height="1320" src="../assets/character/grid-overgeared-cover.jpg" width="857"/>
+      <figcaption>
+       Series key visual. The individual outfit reference for this guide is the linked official Grid character PV.
+      </figcaption>
+     </figure>
+    </div>
+   </header>
+   <section class="answer profile-stage">
+    <p class="kicker">
+     Start with the reference
+    </p>
+    <h2>
+     Use Grid’s official character PV
+    </h2>
+    <p>
+     The official character trailer introduces Grid (Shin Youngwoo) with dark, layered hair and a pale gray hooded top. That’s what this guide treats as the recognizable reference. The particular screenshot is a close-up; it does not establish every layer, trouser style, bag, accessory or prop for a full-body outfit.
+    </p>
+    <p class="sources">
+     <strong>
+      Official reference:
+     </strong>
+     <a href="https://www.youtube.com/watch?v=yTkd8HIGjig" rel="noopener noreferrer" target="_blank">
+      Grid character PV · PONY CANYON anime
+     </a>
+     ·
+     <a href="https://www.crunchyroll.com/news/latest/2026/9/19/overgeared-anime-protagonist-grid-character-trailer" rel="noopener noreferrer" target="_blank">
+      Grid introduction and Japanese voice credit · Crunchyroll News
+     </a>
+    </p>
+   </section>
+   <section class="profile-grid profile-stage" id="build-the-look">
+    <article class="card">
+     <p class="eyebrow">
+      01 · Hair
+     </p>
+     <h2>
+      Short, dark and layered
+     </h2>
+     <p>
+      Choose a short black wig with loose layers and an uneven fringe. Keep the front from covering your eyes; the PV’s dark hair frames the face rather than forming a tall, exaggerated spike silhouette.
+     </p>
+    </article>
+    <article class="card">
+     <p class="eyebrow">
+      02 · Top
+     </p>
+     <h2>
+      Light-gray hoodie
+     </h2>
+     <p>
+      A plain, pale-gray pullover hoodie gives the closest easy-to-find match to the visible neckline and hood. Use a relaxed fit and keep the fabric simple; avoid large logos that are not part of the reference.
+     </p>
+    </article>
+    <article class="card">
+     <p class="eyebrow">
+      03 · Lower half
+     </p>
+     <h2>
+      Keep it understated
+     </h2>
+     <p>
+      The linked character PV crop is not a full-body costume reference. For a practical event outfit, pair the hoodie with dark neutral trousers you already own or a comfortable black cargo style. Treat this as a neutral completion, not a confirmed Grid design detail.
+     </p>
+    </article>
+    <article class="card">
+     <p class="eyebrow">
+      04 · Finish
+     </p>
+     <h2>
+      Comfort before extra props
+     </h2>
+     <p>
+      Do not add a large weapon or elaborate armor based on the close-up alone. If you build a different in-game outfit from additional official references, treat that as a separate version and follow the event’s prop rules.
+     </p>
+    </article>
+   </section>
+   <section class="block profile-stage" id="amazon-picks">
+    <p class="eyebrow">
+     Amazon picks
+    </p>
+    <h2>
+     Simple pieces to get started
+    </h2>
+    <p>
+     These are regular clothing and wig listings selected to approximate the visible trailer look, not official or licensed
+     <em>
+      Overgeared
+     </em>
+     merchandise. The hoodie and trouser listings have options; check the exact colour and size selector.
+    </p>
+    <div class="amazon-grid">
+     <article class="amazon-card">
+      <a aria-label="View COSPLAZA short black cosplay wig on Amazon" href="https://www.amazon.com/dp/B018UFC9CI?tag=dreamingani02-20" rel="sponsored nofollow noopener noreferrer" target="_blank">
+       <img alt="Short black layered COSPLAZA cosplay wig on a display head" decoding="async" height="320" loading="lazy" src="https://m.media-amazon.com/images/I/51qEu9Y4xQL._AC_UL320_.jpg" width="320"/>
+      </a>
+      <div class="amazon-card-copy">
+       <h3>
+        COSPLAZA short black cosplay wig
+       </h3>
+       <p>
+        A short black synthetic wig with a layered, tousled shape for building the trailer’s dark-haired look. Check the current cap size and styling instructions.
+       </p>
+       <p class="product-rating">
+        $15.99 · 4.3/5 · 2K ratings
+       </p>
+       <a class="button" href="https://www.amazon.com/dp/B018UFC9CI?tag=dreamingani02-20" rel="sponsored nofollow noopener noreferrer" target="_blank">
+        View on Amazon →
+       </a>
+      </div>
+     </article>
+     <article class="amazon-card">
+      <a aria-label="View Amazon Essentials pullover hoodie on Amazon" href="https://www.amazon.com/dp/B075JWGJ4X?tag=dreamingani02-20" rel="sponsored nofollow noopener noreferrer" target="_blank">
+       <img alt="Light gray pullover hoodie from Amazon Essentials" decoding="async" height="320" loading="lazy" src="https://m.media-amazon.com/images/I/81U4fawWUYL._AC_UL320_.jpg" width="320"/>
+      </a>
+      <div class="amazon-card-copy">
+       <h3>
+        Amazon Essentials pullover hoodie
+       </h3>
+       <p>
+        A straightforward hoodie base. Choose the light gray / heather gray option and compare the fit against the official trailer reference.
+       </p>
+       <p class="product-rating">
+        $14.50 · 4.6/5 · 53.3K ratings
+       </p>
+       <a class="button" href="https://www.amazon.com/dp/B075JWGJ4X?tag=dreamingani02-20" rel="sponsored nofollow noopener noreferrer" target="_blank">
+        View on Amazon →
+       </a>
+      </div>
+     </article>
+     <article class="amazon-card">
+      <a aria-label="View Dickies Men's Slim Fit Cargo Pants on Amazon" href="https://www.amazon.com/dp/B0D368KX37?tag=dreamingani02-20" rel="sponsored nofollow noopener noreferrer" target="_blank">
+       <img alt="Black Dickies men's slim fit cargo pants" decoding="async" height="320" loading="lazy" src="https://m.media-amazon.com/images/I/61O7FEzy1uL._AC_UL320_.jpg" width="320"/>
+      </a>
+      <div class="amazon-card-copy">
+       <h3>
+        Dickies Men's Slim Fit Cargo Pants
+       </h3>
+       <p>
+        A black trouser option to finish a low-key adventurer interpretation. The cited trailer still mainly shows Grid’s head and upper body, so treat the lower half as a practical styling choice, not a confirmed costume detail.
+       </p>
+       <p class="product-rating">
+        $24.49 · 4.4/5 · 3.2K ratings
+       </p>
+       <a class="button" href="https://www.amazon.com/dp/B0D368KX37?tag=dreamingani02-20" rel="sponsored nofollow noopener noreferrer" target="_blank">
+        View on Amazon →
+       </a>
+      </div>
+     </article>
+    </div>
+    <p class="availability-note">
+     Listings checked on Amazon.com November 28, 2026. Prices and ratings can change. Check variant availability, shipping to Trinidad, import costs and the final checkout total before ordering.
+    </p>
+    <p class="affiliate-disclosure">
+     Amazon links are affiliate links. Dreaming Anime may earn from qualifying purchases.
+    </p>
+   </section>
+   <section class="block profile-stage">
+    <p class="eyebrow">
+     Event-ready check
+    </p>
+    <h2>
+     Comfort and convention rules
+    </h2>
+    <ul class="steps">
+     <li>
+      Try the complete outfit before the event; check that the wig stays secure and does not block peripheral vision.
+     </li>
+     <li>
+      Choose a hoodie weight and trousers you can wear comfortably in the venue’s temperature.
+     </li>
+     <li>
+      This reference does not require a weapon prop. If you add one for another version, check the organiser’s prop policy first; leave it at home if the rule is unclear.
+     </li>
+     <li>
+      Check sizes, colour names and Amazon delivery options for Trinidad before buying.
+     </li>
+    </ul>
+    <p class="safety-note">
+     <strong>
+      Reference note:
+     </strong>
+     This guide is based on the official character trailer and its reporting. The unspecified parts are presented as practical cosplay choices, not canon details.
+    </p>
+    <div class="actions">
+     <a class="button" href="grid-overgeared.html">
+      Back to Grid’s profile →
+     </a>
+     <a class="button secondary" href="archive.html">
+      Character archive
+     </a>
+    </div>
+   </section>
+  </main>
+  <footer>
+   Dreaming Anime · Character culture, story analysis, and watch discovery ·
+   <a href="archive.html">
+    Character archive
+   </a>
+  </footer>
+  <script id="homepage-nav-behavior">
+   (()=>{const b=document.querySelector('header.nav .menu-toggle'),m=document.querySelector('header.nav .menu');if(!b||!m)return;b.addEventListener('click',()=>{const open=m.hidden;b.setAttribute('aria-expanded',String(open));m.hidden=!open});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded','false')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){m.hidden=true;b.setAttribute('aria-expanded','false')}})})();
+  </script>
+ </body>
+</html>
