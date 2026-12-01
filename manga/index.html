@@ -375,6 +375,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             "Choujin X": "https://mangafire.to/title/oj985-choujin-xx",
             "A Returner’s Magic Should Be Special": "https://mangafire.to/title/606z-a-returners-magic-should-be-special",
             "Boruto: Naruto Next Generations": "https://mangafire.to/title/4jo-boruto-naruto-next-generations"
+        }).map(([title, url]) => [normalizeMangaTitle(title), url]));
 
         function normalizeMangaTitle(title) {
             return String(title || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
