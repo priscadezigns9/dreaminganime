@@ -434,26 +434,8 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 loader.replaceChildren();
                 const errorMessage = document.createElement('p');
                 errorMessage.style.cssText = "color: var(--primary); font-family: 'Space Mono';";
-                errorMessage.textContent = 'MangaDex could not load this title in the reader. You can search another website below; availability and licensing are not verified.';
+                errorMessage.textContent = `${title} could not be loaded in the reader. No working in-page alternative is available for this title right now.`;
                 loader.appendChild(errorMessage);
-
-                const mangaDexLink = document.createElement('a');
-                mangaDexLink.className = 'nav-btn';
-                mangaDexLink.style.marginTop = '20px';
-                mangaDexLink.href = `https://mangadex.org/search?q=${encodeURIComponent(title)}`;
-                mangaDexLink.target = '_blank';
-                mangaDexLink.rel = 'noopener noreferrer';
-                mangaDexLink.textContent = 'SEARCH MANGADEX';
-                loader.appendChild(mangaDexLink);
-
-                const mangaFireLink = document.createElement('a');
-                mangaFireLink.className = 'nav-btn';
-                mangaFireLink.style.marginTop = '12px';
-                mangaFireLink.href = `https://mangafire.to/browse?keyword=${encodeURIComponent(title)}&sort=relevance:desc`;
-                mangaFireLink.target = '_blank';
-                mangaFireLink.rel = 'noopener noreferrer';
-                mangaFireLink.textContent = 'SEARCH MANGAFIRE (OPENS EXTERNAL SITE)';
-                loader.appendChild(mangaFireLink);
             }
         }
 
