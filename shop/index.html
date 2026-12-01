@@ -244,10 +244,25 @@
 
         const AMAZON_AFFILIATE_TAG = 'dreamingani0c-20';
 
-        function normalizeAmazonAffiliateLink(link) {
+        const verifiedAmazonProductIds = {
+            'Herta Honkai Star Rail Cosplay Set': 'B0FCSHDZKQ',
+            'Link Click Vinyl Large Deluxe Decals': 'B0D8Q1HR94',
+            'Gojo Silver Synthetic Cosplay Wig': 'B0CHFTCRZ3',
+            'Evil Rabbit Cartoon Fluffy Area Rug': 'B0CSXTMTMK',
+            'Naruto Gama Chan 3D Handle Ceramic Mug': 'B0DYPKXSXK',
+            "Jiraya SFC Collector 7.5' Statue": 'B0CCZ4HR75',
+            'Nezuko Kamado Xross Link Collector Statue': 'B0CNNBK884',
+            'Japanese Samurai Absorbent Bath Mat': 'B0CXNQGJZB',
+            'Xiao Cosplay Long Sleeve Hoodie': 'B0DH8MQJ61',
+            'Cherry Blossom Mountain Area Rug': 'B0F2YSJBXB'
+        };
+
+        function normalizeAmazonAffiliateLink(link, title) {
             try {
                 const url = new URL(link, window.location.href);
                 if (url.hostname === 'amazon.com' || url.hostname.endsWith('.amazon.com')) {
+                    const verifiedId = verifiedAmazonProductIds[title];
+                    if (verifiedId) url.pathname = `/dp/${verifiedId}`;
                     url.searchParams.set('tag', AMAZON_AFFILIATE_TAG);
                 }
                 return url.href;
@@ -268,7 +283,7 @@
                         <div class="product-title">${p.title}</div>
                         <div class="price-buy">
                             <div class="price">${p.price}</div>
-                            <a href="${normalizeAmazonAffiliateLink(p.affiliate_link)}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="buy-btn">SECURE ORDER</a>
+                            <a href="${normalizeAmazonAffiliateLink(p.affiliate_link, p.title)}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="buy-btn">SECURE ORDER</a>
                         </div>
                     </div>
                 </div>
