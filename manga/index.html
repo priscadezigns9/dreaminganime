@@ -242,7 +242,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
     </header>
     <header class="manga-hero">
         <img src="/mascot/mimi/mimi_shop_header.webp" alt="Mimi welcomes you to the manga vault">
-        <div><p class="manga-eyebrow">MANGA / DISCOVER YOUR NEXT STORY</p><h1>THE MANGA VAULT</h1><p class="manga-subtitle">Find a new series, browse the catalogue, and explore official places to read.</p></div>
+        <div><p class="manga-eyebrow">MANGA / DISCOVER YOUR NEXT STORY</p><h1>THE MANGA VAULT</h1><p class="manga-subtitle">Find a new series, browse the catalogue, and open matched titles on MangaFire. Chapter availability is set by MangaFire.</p></div>
         <a class="manga-scroll-link" href="#manga-search">EXPLORE THE VAULT <span aria-hidden="true">↓</span></a>
     </header>
 
@@ -257,7 +257,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
         <!-- API Data will load here -->
     </div>
 
-    <!-- Reader Modal -->
+    <!-- Notice for titles without a verified MangaFire match -->
     <div id="reader-modal">
         <div id="loading-bar" class="loading-progress"></div>
         <div class="reader-header">
@@ -287,15 +287,40 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
     </script>
 
     <script>
-        const JIKAN_API = 'https://api.jikan.moe/v4';
-        const MD_API = 'https://api.mangadex.org';
-        const MD_IMAGE_SERVER = 'https://uploads.mangadex.org';
-        const ANILIST_API = 'https://graphql.anilist.co';
+                const ANILIST_API = 'https://graphql.anilist.co';
         const MANGA_FIELDS = `title { english romaji native } coverImage { large medium } format status averageScore siteUrl`;
 
-        let currentMangaId = null;
-        let chapters = [];
-        let currentChapterIndex = -1;
+        // Exact, manually verified MangaFire title-page matches. Add a title only after checking it is the intended series.
+        const MANGAFIRE_TITLE_URLS = new Map(Object.entries({
+            'Chainsaw Man': 'https://mangafire.to/title/0w5k-chainsaw-mann',
+            'Solo Leveling': 'https://mangafire.to/title/52x0-solo-leveling',
+            'Jujutsu Kaisen': 'https://mangafire.to/title/rl2vm-jujutsu-kaisen',
+            'Berserk': 'https://mangafire.to/title/m2vv-berserkk',
+            'One Piece': 'https://mangafire.to/title/dkw-one-piece',
+            'Attack on Titan': 'https://mangafire.to/title/pv9-attack-on-titan',
+            'Demon Slayer: Kimetsu no Yaiba': 'https://mangafire.to/title/7j6-demon-slayer-kimetsu-no-yaiba',
+            'Tokyo Ghoul': 'https://mangafire.to/title/511q-tokyo-ghoul',
+            'Goodnight Punpun': 'https://mangafire.to/title/zk12-goodnight-punpun',
+            'My Hero Academia': 'https://mangafire.to/title/kkvk9-boku-no-hero-academia',
+            'One-Punch Man': 'https://mangafire.to/title/oo4-one-punch-man',
+            'Vagabond': 'https://mangafire.to/title/qnlvj-vagabond22',
+            'SPY x FAMILY': 'https://mangafire.to/title/yqxmj-spyfamilyy',
+            'Vinland Saga': 'https://mangafire.to/title/zpw-vinland-sagaa',
+            'Omniscient Reader': 'https://mangafire.to/title/5k9q-omniscient-readers-viewpoint',
+            "Omniscient Reader's Viewpoint": 'https://mangafire.to/title/5k9q-omniscient-readers-viewpoint',
+            'The Promised Neverland': 'https://mangafire.to/title/ev2-the-promised-neverlandd',
+            'Blue Lock': 'https://mangafire.to/title/kw9j9-blue-lockk',
+            'Horimiya': 'https://mangafire.to/title/6nm0-horimiyaa',
+            'Bleach': 'https://mangafire.to/title/jjrxn-bleach',
+            'Kaguya-sama: Love is War': 'https://mangafire.to/title/2o1q-kaguya-sama-love-is-war',
+            'Tokyo Revengers': 'https://mangafire.to/title/pmlx-toukyou-revengers',
+            'Hunter x Hunter': 'https://mangafire.to/title/9onq-hunter-x-hunter',
+            '20th Century Boys': 'https://mangafire.to/title/kwj4-20th-century-boys'
+        }).map(([title, url]) => [normalizeMangaTitle(title), url]));
+
+        function normalizeMangaTitle(title) {
+            return String(title || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        }
 
         async function fetchAniListManga(query, variables = {}) {
             const response = await fetch(ANILIST_API, {
@@ -361,8 +386,8 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 card.className = 'manga-card';
                 card.setAttribute('role', 'button');
                 card.setAttribute('tabindex', '0');
-                card.setAttribute('aria-label', `Open ${manga.title} in the reader`);
-                const openReader = () => read(manga.title);
+                card.setAttribute('aria-label', `Open ${manga.title} on MangaFire`);
+                const openReader = () => openMangaFire(manga.title);
                 card.addEventListener('click', openReader);
                 card.addEventListener('keydown', event => {
                     if (event.key === 'Enter' || event.key === ' ') {
@@ -395,144 +420,28 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             });
         }
 
-        async function read(title) {
+        function openMangaFire(title) {
+            const url = MANGAFIRE_TITLE_URLS.get(normalizeMangaTitle(title));
+            if (url) {
+                window.location.assign(url);
+                return;
+            }
+
             const modal = document.getElementById('reader-modal');
-            const rTitle = document.getElementById('reader-title');
+            const heading = document.getElementById('reader-title');
             const loader = document.getElementById('reader-loader');
-            const content = document.getElementById('reader-content');
             const controls = document.getElementById('reader-controls');
-            
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
-            rTitle.innerText = `INITIALIZING: ${title.toUpperCase()}`;
-            content.querySelectorAll('.manga-page').forEach(img => img.remove());
-            loader.style.display = 'block';
+            heading.textContent = 'MANGAFIRE PAGE NOT VERIFIED';
             controls.style.display = 'none';
-
-            try {
-                // 1. Search MangaDex for ID
-                const searchRes = await fetch(`${MD_API}/manga?title=${encodeURIComponent(title)}&limit=1&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica`);
-                const searchData = await searchRes.json();
-                
-                if (!searchData.data || searchData.data.length === 0) throw new Error("Manga not found");
-                
-                currentMangaId = searchData.data[0].id;
-                
-                // 2. Fetch all English chapters
-                await fetchChapters();
-                
-                if (chapters.length === 0) {
-                    throw new Error("No English chapters found");
-                }
-
-                // 3. Load the first chapter
-                currentChapterIndex = 0;
-                loadChapter(chapters[0].id);
-                
-            } catch (err) {
-                console.error("Reader Error:", err);
-                loader.replaceChildren();
-                const errorMessage = document.createElement('p');
-                errorMessage.style.cssText = "color: var(--primary); font-family: 'Space Mono';";
-                errorMessage.textContent = `${title} could not be loaded in the reader. No working in-page alternative is available for this title right now.`;
-                loader.appendChild(errorMessage);
-            }
-        }
-
-        async function fetchChapters() {
-            let allChapters = [];
-            let offset = 0;
-            let total = 1;
-
-            while (offset < total) {
-                const res = await fetch(`${MD_API}/manga/${currentMangaId}/feed?translatedLanguage[]=en&order[chapter]=asc&limit=500&offset=${offset}&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica&contentRating[]=pornographic`);
-                const data = await res.json();
-                allChapters = allChapters.concat(data.data);
-                total = data.total;
-                offset += 500;
-            }
-
-            // Filter out external chapters and duplicates, sort by chapter number
-            chapters = allChapters
-                .filter(ch => ch.attributes.pages > 0)
-                .map(ch => ({
-                    id: ch.id,
-                    chapter: ch.attributes.chapter,
-                    title: ch.attributes.title || `Chapter ${ch.attributes.chapter}`
-                }))
-                .filter((v, i, a) => a.findIndex(t => (t.chapter === v.chapter)) === i);
-
-            updateChapterSelect();
-        }
-
-        function updateChapterSelect() {
-            const select = document.getElementById('chapter-select');
-            select.innerHTML = '';
-            chapters.forEach((ch, index) => {
-                const opt = document.createElement('option');
-                opt.value = ch.id;
-                opt.innerText = `Ch. ${ch.chapter}: ${ch.title}`;
-                if (index === currentChapterIndex) opt.selected = true;
-                select.appendChild(opt);
-            });
-        }
-
-        async function loadChapter(chapterId) {
-            const loader = document.getElementById('reader-loader');
-            const content = document.getElementById('reader-content');
-            const controls = document.getElementById('reader-controls');
-            const loadingBar = document.getElementById('loading-bar');
-            
-            currentChapterIndex = chapters.findIndex(ch => ch.id === chapterId);
-            updateChapterSelect();
-            
+            document.getElementById('loading-bar').style.width = '0%';
             loader.style.display = 'block';
-            controls.style.display = 'flex';
-            content.querySelectorAll('.manga-page').forEach(img => img.remove());
-            loadingBar.style.width = '0%';
-
-            document.getElementById('prev-ch').disabled = currentChapterIndex <= 0;
-            document.getElementById('next-ch').disabled = currentChapterIndex >= chapters.length - 1;
-
-            try {
-                // Get At-Home server and images
-                const res = await fetch(`${MD_API}/at-home/server/${chapterId}`);
-                const data = await res.json();
-                const baseUrl = data.baseUrl;
-                const hash = data.chapter.hash;
-                const pages = data.chapter.data; // High quality
-
-                let loadedCount = 0;
-                
-                pages.forEach((page, index) => {
-                    const img = document.createElement('img');
-                    img.className = 'manga-page';
-                    img.src = `${baseUrl}/data/${hash}/${page}`;
-                    img.loading = 'lazy';
-                    img.onload = () => {
-                        loadedCount++;
-                        loadingBar.style.width = `${(loadedCount / pages.length) * 100}%`;
-                        if (loadedCount === pages.length) {
-                            setTimeout(() => loadingBar.style.width = '0%', 500);
-                        }
-                    };
-                    content.appendChild(img);
-                });
-
-                loader.style.display = 'none';
-                content.scrollTop = 0;
-
-            } catch (err) {
-                console.error("Chapter Load Error:", err);
-                loader.innerHTML = `<p style="color: var(--primary);">FAILED TO LOAD PAGES. RETRYING...</p>`;
-            }
-        }
-
-        function changeChapter(delta) {
-            const newIndex = currentChapterIndex + delta;
-            if (newIndex >= 0 && newIndex < chapters.length) {
-                loadChapter(chapters[newIndex].id);
-            }
+            loader.replaceChildren();
+            const message = document.createElement('p');
+            message.style.cssText = "color: var(--primary); font-family: 'Space Mono'; max-width: 620px; padding: 24px; text-align: center; line-height: 1.7;";
+            message.textContent = `We could not verify a matching MangaFire title page for ${title}, so we will not send you to a possibly different series.`;
+            loader.appendChild(message);
         }
 
         function closeReader() {
