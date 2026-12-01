@@ -183,7 +183,7 @@
         .manga-hero{position:relative;z-index:1;min-height:490px;width:min(1240px,90%);margin:24px auto 8px;padding:clamp(26px,5vw,64px);display:flex;align-items:center;gap:clamp(22px,5vw,70px);overflow:hidden;border:1px solid var(--glass-border);border-radius:30px;background:linear-gradient(105deg,rgba(15,17,23,.47),rgba(15,17,23,.18));backdrop-filter:blur(1px);box-shadow:0 22px 60px #0007}
         .manga-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 50%,rgba(255,139,45,.15),transparent 48%);pointer-events:none}.manga-hero>img{position:relative;width:clamp(130px,23vw,270px);max-height:310px;object-fit:contain;filter:drop-shadow(0 14px 28px #000a)}.manga-hero>div{position:relative;max-width:700px}.manga-eyebrow{margin:0 0 12px;color:#ffd18e;font:800 .7rem 'Space Mono',monospace;letter-spacing:.14em}.manga-hero h1{margin:0;color:#fff;font:clamp(3.3rem,8vw,7.4rem)/.88 Bangers,cursive;letter-spacing:.015em;text-shadow:0 6px 30px #000a}.manga-subtitle{max-width:570px;margin:19px 0 0;color:#f0e9df;font-size:clamp(.9rem,1.5vw,1.08rem);line-height:1.55}.manga-scroll-link{position:absolute;right:clamp(22px,4vw,48px);bottom:24px;color:#ffe3b2;text-decoration:none;font:800 .65rem 'Space Mono',monospace;letter-spacing:.08em}
         .search-container{z-index:1;max-width:660px;margin:28px auto 10px}.search-container input{border:1px solid #ffffff7c;background:rgba(13,14,20,.79);backdrop-filter:blur(14px);box-shadow:0 10px 30px #0005}.search-container input:focus{border-color:#ffc56f;box-shadow:0 0 0 3px #ffc56f24,0 12px 32px #0007}.search-container input::placeholder{color:#ddd0bc}
-        .vault-grid{position:relative;z-index:1;max-width:1500px;margin:auto;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:24px;padding:44px 5% 100px}.manga-card{border:1px solid #ffffff55;border-radius:18px;background:linear-gradient(145deg,rgba(42,42,49,.84),rgba(14,15,21,.9));backdrop-filter:blur(12px);box-shadow:0 12px 28px #0006;transition:transform .3s cubic-bezier(.2,.75,.2,1),border-color .3s,box-shadow .3s}.manga-card:hover{transform:translateY(-7px);border-color:#ffca7c;box-shadow:0 22px 42px #0009,0 0 20px #ffae4930}.manga-img{height:350px}.card-body h3{font-size:1.55rem}.card-body p{color:#ddd}.score{color:#ffd08c;border-color:#e5a451}.live-tag{background:#ffc56f;color:#211406}
+        .vault-grid{position:relative;z-index:1;max-width:1500px;margin:auto;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:24px;padding:44px 5% 34px}.manga-pagination{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:80px;padding:0 16px 50px}.manga-pagination button{border:1px solid #ffc56f;border-radius:8px;padding:13px 22px;background:#ff87002c;color:#ffe1b6;font:800 .75rem 'Space Mono',monospace;letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.manga-pagination button:hover:not(:disabled){background:#ff890c;color:#15100a;transform:translateY(-2px)}.manga-pagination button:disabled{opacity:.6;cursor:wait}.manga-pagination p{margin:0;color:#d7c8b7;font:600 .68rem 'Space Mono',monospace;text-align:center}.manga-card{border:1px solid #ffffff55;border-radius:18px;background:linear-gradient(145deg,rgba(42,42,49,.84),rgba(14,15,21,.9));backdrop-filter:blur(12px);box-shadow:0 12px 28px #0006;transition:transform .3s cubic-bezier(.2,.75,.2,1),border-color .3s,box-shadow .3s}.manga-card:hover{transform:translateY(-7px);border-color:#ffca7c;box-shadow:0 22px 42px #0009,0 0 20px #ffae4930}.manga-img{height:350px}.card-body h3{font-size:1.55rem}.card-body p{color:#ddd}.score{color:#ffd08c;border-color:#e5a451}.live-tag{background:#ffc56f;color:#211406}
         #reader-modal{z-index:2000}.reader-header{background:#11131aeF;border-bottom-color:#ffffff38}.loading-progress{background:linear-gradient(90deg,#ff7900,#ffd27d)}.nav-btn,.close-reader{border-color:#ffc56f;color:#ffd08c}.nav-btn:hover:not(:disabled),.close-reader:hover{background:#ff890c;color:#15100a}
         @keyframes mangaGoldDash{0%{left:-70%;opacity:0}14%{opacity:1}100%{left:135%;opacity:0}}
         .manga-hero a,.manga-card,.search-container input,.reader-header button,.manga-products-menu a,.manga-mobile-menu a{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease}
@@ -254,6 +254,10 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
     
     
 <div id="manga-grid" class="vault-grid"></div>
+    <div class="manga-pagination" id="manga-pagination" aria-live="polite">
+        <button id="load-more-manga" type="button" onclick="loadMoreManga()" hidden>LOAD MORE MANGA</button>
+        <p id="manga-page-status" role="status"></p>
+    </div>
         <!-- API Data will load here -->
     </div>
 
@@ -331,7 +335,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             if (!response.ok) throw new Error(`AniList HTTP ${response.status}`);
             const payload = await response.json();
             if (payload.errors?.length) throw new Error(payload.errors[0].message || 'AniList query failed');
-            return payload.data?.Page?.media || [];
+            return payload.data?.Page || { media: [], pageInfo: { hasNextPage: false, total: 0 } };
         }
 
         function normalizeAniListManga(items) {
@@ -345,42 +349,90 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             }));
         }
 
-        async function loadMangaVault() {
-            const grid = document.getElementById('manga-grid');
-            grid.innerHTML = '<p style="text-align:center;color:#777;width:100%;">Loading manga…</p>';
-            const query = `query { Page(perPage: 24) { media(type: MANGA, sort: POPULARITY_DESC, isAdult: false) { ${MANGA_FIELDS} } } }`;
-            try {
-                const items = await fetchAniListManga(query);
-                if (!items.length) throw new Error('No catalogue entries returned');
-                renderManga(normalizeAniListManga(items));
-            } catch (e) {
-                console.error('Manga catalogue unavailable:', e);
-                grid.innerHTML = '<p style="text-align:center;color:#aaa;width:100%;">Manga catalogue unavailable right now. Please try again later.</p>';
+        const MANGA_PAGE_SIZE = 24;
+        let mangaCurrentPage = 0;
+        let mangaHasNextPage = false;
+        let mangaTotalResults = 0;
+        let mangaSearchTerm = '';
+        let mangaLoading = false;
+
+        function updateMangaPagination(loading = false, error = false) {
+            const button = document.getElementById('load-more-manga');
+            const status = document.getElementById('manga-page-status');
+            const loaded = document.querySelectorAll('#manga-grid .manga-card').length;
+            button.hidden = !mangaHasNextPage;
+            button.disabled = loading;
+            button.textContent = loading ? 'LOADING…' : 'LOAD MORE MANGA';
+            if (error) {
+                status.textContent = loaded ? 'Could not load the next titles. Try again.' : 'Manga could not be loaded right now. Try again.';
+            } else if (loading) {
+                status.textContent = loaded ? `Showing ${loaded} titles. Loading more…` : 'Loading manga…';
+            } else if (mangaHasNextPage) {
+                status.textContent = mangaTotalResults ? `Showing ${loaded} of ${mangaTotalResults} titles.` : `Showing ${loaded} titles.`;
+            } else if (loaded) {
+                status.textContent = mangaTotalResults && loaded < mangaTotalResults ? `Showing ${loaded} titles. No more pages are available right now.` : `All ${loaded} available titles loaded.`;
+            } else {
+                status.textContent = '';
             }
         }
 
-        async function searchManga() {
-            const q = document.getElementById('manga-search').value.trim();
-            if (!q) return loadMangaVault();
+        async function loadMangaPage({ page = 1, search = '', append = false } = {}) {
+            if (mangaLoading) return;
+            mangaLoading = true;
+            mangaSearchTerm = search;
             const grid = document.getElementById('manga-grid');
-            grid.innerHTML = '<div class="loader" style="grid-column: 1/-1; margin: 40px auto;"></div>';
-            const query = `query ($search: String) { Page(perPage: 24) { media(type: MANGA, search: $search, sort: SEARCH_MATCH, isAdult: false) { ${MANGA_FIELDS} } } }`;
+            const button = document.getElementById('load-more-manga');
+            if (!append) {
+                mangaCurrentPage = 0;
+                mangaHasNextPage = false;
+                mangaTotalResults = 0;
+                grid.innerHTML = '<p style="text-align:center;color:#777;width:100%;">Loading manga…</p>';
+            }
+            updateMangaPagination(true);
+            const query = search
+                ? `query ($page: Int!, $search: String!) { Page(page: $page, perPage: ${MANGA_PAGE_SIZE}) { pageInfo { currentPage hasNextPage total } media(type: MANGA, search: $search, sort: SEARCH_MATCH, isAdult: false) { ${MANGA_FIELDS} } } }`
+                : `query ($page: Int!) { Page(page: $page, perPage: ${MANGA_PAGE_SIZE}) { pageInfo { currentPage hasNextPage total } media(type: MANGA, sort: POPULARITY_DESC, isAdult: false) { ${MANGA_FIELDS} } } }`;
             try {
-                const items = await fetchAniListManga(query, { search: q });
-                if (!items.length) {
-                    grid.innerHTML = '<p style="text-align:center;color:#777;width:100%;">No manga found for that search.</p>';
-                    return;
+                const variables = search ? { page, search } : { page };
+                const result = await fetchAniListManga(query, variables);
+                const items = result.media || [];
+                if (!items.length && !append) {
+                    grid.innerHTML = `<p style="text-align:center;color:#777;width:100%;">${search ? 'No manga found for that search.' : 'No catalogue entries are available right now.'}</p>`;
+                } else if (items.length) {
+                    renderManga(normalizeAniListManga(items), append);
                 }
-                renderManga(normalizeAniListManga(items));
+                mangaCurrentPage = page;
+                mangaHasNextPage = Boolean(result.pageInfo?.hasNextPage);
+                mangaTotalResults = Number(result.pageInfo?.total) || 0;
+                updateMangaPagination(false);
             } catch (e) {
-                console.error('Manga search unavailable:', e);
-                grid.innerHTML = '<p style="text-align:center;color:#aaa;width:100%;">Search is unavailable right now. Please try again later.</p>';
+                console.error(search ? 'Manga search unavailable:' : 'Manga catalogue unavailable:', e);
+                if (!append) grid.innerHTML = `<p style="text-align:center;color:#aaa;width:100%;">${search ? 'Search' : 'Manga catalogue'} unavailable right now. Please try again later.</p>`;
+                updateMangaPagination(false, true);
+            } finally {
+                mangaLoading = false;
+                button.disabled = false;
             }
         }
 
-        function renderManga(mangas) {
+        function loadMangaVault() {
+            document.getElementById('manga-search').value = '';
+            return loadMangaPage({ page: 1, search: '', append: false });
+        }
+
+        function searchManga() {
+            const q = document.getElementById('manga-search').value.trim();
+            return loadMangaPage({ page: 1, search: q, append: false });
+        }
+
+        function loadMoreManga() {
+            if (!mangaHasNextPage || mangaLoading) return;
+            return loadMangaPage({ page: mangaCurrentPage + 1, search: mangaSearchTerm, append: true });
+        }
+
+        function renderManga(mangas, append = false) {
             const grid = document.getElementById('manga-grid');
-            grid.replaceChildren();
+            if (!append) grid.replaceChildren();
             mangas.forEach(manga => {
                 const card = document.createElement('div');
                 card.className = 'manga-card';
