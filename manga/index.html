@@ -205,6 +205,8 @@
         @media(max-width:650px){.vault-browse{width:92%;padding:14px 12px;margin-top:17px}.search-container{gap:7px;margin-bottom:14px}.search-container input{padding:13px 12px;font-size:.86rem}.browse-action{padding:13px 12px;font-size:.64rem}.manga-filters{gap:9px;justify-content:stretch}.manga-filters label{flex:1;min-width:140px;display:flex;flex-direction:column;align-items:stretch;gap:6px}.manga-filters select{width:100%;min-width:0;padding:10px}.alphabet-wrap{display:block}.alphabet-label{display:block;padding:0 0 9px}.alphabet-index{gap:5px}.letter-button{min-width:30px;padding:7px 6px}.manga-pagination{gap:8px}.manga-pagination p{order:3;flex-basis:100%}}
         @media(max-width:380px){.letter-button{min-width:27px;padding:6px 4px;font-size:.61rem}}
         .vault-grid{position:relative;z-index:1;max-width:1500px;margin:auto;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:24px;padding:44px 5% 34px}.manga-pagination{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:80px;padding:0 16px 50px}.manga-pagination button{border:1px solid #ffc56f;border-radius:8px;padding:13px 22px;background:#ff87002c;color:#ffe1b6;font:800 .75rem 'Space Mono',monospace;letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.manga-pagination button:hover:not(:disabled){background:#ff890c;color:#15100a;transform:translateY(-2px)}.manga-pagination button:disabled{opacity:.6;cursor:wait}.manga-pagination p{margin:0;color:#d7c8b7;font:600 .68rem 'Space Mono',monospace;text-align:center}.manga-card{border:1px solid #ffffff55;border-radius:18px;background:linear-gradient(145deg,rgba(42,42,49,.84),rgba(14,15,21,.9));backdrop-filter:blur(12px);box-shadow:0 12px 28px #0006;transition:transform .3s cubic-bezier(.2,.75,.2,1),border-color .3s,box-shadow .3s}.manga-card:hover{transform:translateY(-7px);border-color:#ffca7c;box-shadow:0 22px 42px #0009,0 0 20px #ffae4930}.manga-img{height:350px}.card-body h3{font-size:1.55rem}.card-body p{color:#ddd}.score{color:#ffd08c;border-color:#e5a451}.live-tag{background:#ffc56f;color:#211406}
+        .manga-pagination{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:16px}
+        @media(max-width:650px){.manga-pagination p{order:3;flex-basis:100%}}
         #reader-modal{z-index:2000}.reader-header{background:#11131aeF;border-bottom-color:#ffffff38}.loading-progress{background:linear-gradient(90deg,#ff7900,#ffd27d)}.nav-btn,.close-reader{border-color:#ffc56f;color:#ffd08c}.nav-btn:hover:not(:disabled),.close-reader:hover{background:#ff890c;color:#15100a}
         @keyframes mangaGoldDash{0%{left:-70%;opacity:0}14%{opacity:1}100%{left:135%;opacity:0}}
         .manga-hero a,.manga-card,.search-container input,.reader-header button,.manga-products-menu a,.manga-mobile-menu a{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease}
@@ -519,10 +521,11 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 if (requestId !== mangaRequestId) return;
                 const items = result.media || [];
                 mangaCurrentPage = page;
-                mangaHasNextPage = Boolean(result.pageInfo?.hasNextPage);
+                const pageLimitReached = page >= Math.floor(5000 / MANGA_PAGE_SIZE) && Boolean(result.pageInfo?.hasNextPage);
+                mangaHasNextPage = Boolean(result.pageInfo?.hasNextPage) && !pageLimitReached;
                 if (!items.length) showMangaMessage('No manga found for these filters. Try another title, type, genre, or letter.');
                 else renderManga(normalizeAniListManga(items), false);
-                updateMangaPagination(false);
+                updateMangaPagination(false, false, pageLimitReached ? `Page ${page} · Browse limit reached. Refine your search.` : '');
             } catch (error) {
                 if (requestId !== mangaRequestId) return;
                 console.error('Manga catalogue unavailable:', error);
@@ -555,7 +558,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             const query = filters.search || null;
             let scanned = 0;
             try {
-                while (matches.length < MANGA_PAGE_SIZE && hasNext && scanned < LETTER_SCAN_LIMIT) {
+                while (matches.length < MANGA_PAGE_SIZE && hasNext && scanned < LETTER_SCAN_LIMIT && cursor <= Math.floor(5000 / LETTER_FETCH_SIZE)) {
                     const result = await fetchAniListManga(cursor, query, filters.countries, filters.genre, LETTER_FETCH_SIZE);
                     if (requestId !== mangaRequestId) return;
                     const pageItems = result.media || [];
@@ -566,6 +569,8 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                     if (!pageItems.length) hasNext = false;
                 }
                 if (requestId !== mangaRequestId) return;
+                const scanLimitReached = hasNext && cursor > Math.floor(5000 / LETTER_FETCH_SIZE);
+                if (scanLimitReached) hasNext = false;
                 const items = matches.slice(0, MANGA_PAGE_SIZE);
                 buffer = matches.slice(MANGA_PAGE_SIZE);
                 mangaLetterHistory[page - 1] = { items, nextApiPage: cursor, apiHasNext: hasNext, buffer, hasMore: hasNext || buffer.length > 0 };
@@ -573,7 +578,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 mangaHasNextPage = Boolean(mangaLetterHistory[page] || mangaLetterHistory[page - 1].hasMore);
                 if (!items.length) showMangaMessage(`No titles beginning with ${mangaLetter} found in this scan. Use Next to scan more if available.`);
                 else renderManga(normalizeAniListManga(items), false);
-                const suffix = hasNext && scanned >= LETTER_SCAN_LIMIT ? ' · more matches may be available' : '';
+                const suffix = scanLimitReached ? ' · browse limit reached; refine your search' : hasNext && scanned >= LETTER_SCAN_LIMIT ? ' · more matches may be available' : '';
                 updateMangaPagination(false, false, `Page ${page} · ${items.length} titles beginning with ${mangaLetter}${suffix}`);
             } catch (error) {
                 if (requestId !== mangaRequestId) return;
@@ -621,11 +626,13 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             return mangaLetter ? loadLetterPage(1) : loadMangaPage(1);
         }
 
-        function changeMangaPage(direction) {
+        async function changeMangaPage(direction) {
             if (mangaLoading) return;
             const nextPage = mangaCurrentPage + direction;
             if (nextPage < 1 || (direction > 0 && !mangaHasNextPage)) return;
-            return mangaLetter ? loadLetterPage(nextPage) : loadMangaPage(nextPage);
+            await (mangaLetter ? loadLetterPage(nextPage) : loadMangaPage(nextPage));
+            const grid = document.getElementById('manga-grid');
+            window.scrollTo({ top: Math.max(0, window.scrollY + grid.getBoundingClientRect().top - 100), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         }
 
         document.querySelector('.alphabet-letters').innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter => `<button type="button" class="letter-button" data-letter="${letter}" aria-pressed="false">${letter}</button>`).join('');
