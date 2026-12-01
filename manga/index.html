@@ -293,20 +293,19 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             </label>
         </div>
         <div class="alphabet-wrap">
-            <span class="alphabet-label">Browse by title</span>
+            <span class="alphabet-label">Browse by title<br><small>Search-based, may not show every title</small></span>
             <div class="alphabet-index" role="group" aria-label="Filter by first letter">
                 <button type="button" class="letter-button is-active" data-letter="" aria-pressed="true">ALL</button>
-                <button type="button" class="letter-button" data-letter="0-9" aria-pressed="false">0–9</button>
                 <span class="alphabet-letters"></span>
             </div>
         </div>
     </section>
     <div id="manga-grid" class="vault-grid" aria-live="polite"></div>
-    <nav class="manga-pagination" id="manga-pagination" aria-label="Catalogue pages">
+    <div class="manga-pagination" id="manga-pagination" role="navigation" aria-label="Catalogue pages">
         <button id="manga-prev-page" type="button" onclick="changeMangaPage(-1)" disabled>PREVIOUS</button>
         <p id="manga-page-status" role="status" aria-live="polite"></p>
         <button id="manga-next-page" type="button" onclick="changeMangaPage(1)" disabled>NEXT</button>
-    </nav>
+    </div>
         <!-- API Data will load here -->
     </div>
 
@@ -471,9 +470,6 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
         let mangaRequestId = 0;
         let mangaLetter = '';
         let mangaLetterHistory = [];
-        let mangaLetterSearch = '';
-        let mangaLetterCountries = [];
-        let mangaLetterGenre = '';
 
         function currentMangaFilters() {
             const origin = document.getElementById('manga-type-filter').value;
@@ -499,7 +495,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
         function titleStartsWithLetter(item, letter) {
             const title = item.title?.english || item.title?.romaji || item.title?.native || '';
             const first = title.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/^[^a-z0-9]+/i, '').charAt(0).toUpperCase();
-            return letter === '0-9' ? /^[0-9]$/.test(first) : first === letter;
+            return first === letter;
         }
 
         function showMangaMessage(text) {
@@ -512,7 +508,6 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
         }
 
         async function loadMangaPage(page = 1) {
-            if (mangaLoading) return;
             const requestId = ++mangaRequestId;
             mangaLoading = true;
             const grid = document.getElementById('manga-grid');
@@ -540,7 +535,6 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
         }
 
         async function loadLetterPage(page = 1) {
-            if (mangaLoading) return;
             const requestId = ++mangaRequestId;
             mangaLoading = true;
             updateMangaPagination(true);
@@ -550,7 +544,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 mangaCurrentPage = page;
                 mangaHasNextPage = Boolean(mangaLetterHistory[page] || cached.hasMore);
                 renderManga(normalizeAniListManga(cached.items), false);
-                updateMangaPagination(false, false, `Page ${page} · titles beginning with ${mangaLetter === '0-9' ? '0–9' : mangaLetter}`);
+                updateMangaPagination(false, false, `Page ${page} · titles beginning with ${mangaLetter}`);
                 mangaLoading = false;
                 return;
             }
@@ -558,7 +552,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             let hasNext = page === 1 ? true : Boolean(mangaLetterHistory[page - 2]?.apiHasNext);
             let buffer = page === 1 ? [] : [...(mangaLetterHistory[page - 2]?.buffer || [])];
             const matches = [...buffer];
-            const query = filters.search || (mangaLetter === '0-9' ? '0' : mangaLetter);
+            const query = filters.search || mangaLetter;
             let scanned = 0;
             try {
                 while (matches.length < MANGA_PAGE_SIZE && hasNext && scanned < LETTER_SCAN_LIMIT) {
@@ -577,10 +571,10 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 mangaLetterHistory[page - 1] = { items, nextApiPage: cursor, apiHasNext: hasNext, buffer, hasMore: hasNext || buffer.length > 0 };
                 mangaCurrentPage = page;
                 mangaHasNextPage = Boolean(mangaLetterHistory[page] || mangaLetterHistory[page - 1].hasMore);
-                if (!items.length) showMangaMessage(`No titles beginning with ${mangaLetter} match these filters.`);
+                if (!items.length) showMangaMessage(`No titles beginning with ${mangaLetter} found in these search results.`);
                 else renderManga(normalizeAniListManga(items), false);
                 const suffix = hasNext && scanned >= LETTER_SCAN_LIMIT ? ' · more matches may be available' : '';
-                updateMangaPagination(false, false, `Page ${page} · ${items.length} titles beginning with ${mangaLetter === '0-9' ? '0–9' : mangaLetter}${suffix}`);
+                updateMangaPagination(false, false, `Page ${page} · ${items.length} titles beginning with ${mangaLetter}${suffix}`);
             } catch (error) {
                 if (requestId !== mangaRequestId) return;
                 console.error('Manga letter browse unavailable:', error);
