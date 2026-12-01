@@ -78,7 +78,12 @@ body>footer{position:relative;margin-top:0!important;padding:25px max(5vw,calc((
 /* Phone-sized reviews: contain covers and media within the reading panel. */
 @media(max-width:760px){*,*::before,*::after{box-sizing:border-box}body>main{min-width:0;box-sizing:border-box!important;width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important}body>main .cover,body>main figure,body>main img,body>main iframe,body>main video{max-width:100%!important;box-sizing:border-box!important}body>main .cover{width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:auto!important;margin:1.2rem 0!important;display:flex;align-items:center;justify-content:center}body>main .cover img{display:block;width:100%!important;height:auto!important;max-height:320px;object-fit:contain!important}body>main .cover figure,body>main figure.cover{margin-left:0;margin-right:0}body>main .shop,body>main .grid,body>main .faq-list{min-width:0!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important}body>main h1,body>main h2,body>main h3,body>main p,body>main a{overflow-wrap:anywhere}header.hero h1{overflow-wrap:anywhere}}
   </style>
- </head>
+ 
+<script>document.documentElement.classList.add('da-nav-pending');</script>
+<style>html.da-nav-pending body>header.nav,html.da-nav-pending body>header.top,html.da-nav-pending body>header.topbar,html.da-nav-pending body>header.site-nav,html.da-nav-pending body>header.manga-shared-nav,html.da-nav-pending body>header:not(:has(h1,h2,h3)),html.da-nav-pending body>nav{visibility:hidden!important}</style>
+<link rel="stylesheet" href="/assets/da-sitewide-navigation.css?v=20261130.1">
+<script src="/assets/da-sitewide-navigation.js" defer></script>
+</head>
  <body>
   <header class="nav">
    <a class="brand" href="/">

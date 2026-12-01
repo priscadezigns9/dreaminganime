@@ -32,7 +32,12 @@ html,body{min-height:100%;background:#100f13;color:#fff;font-family:Inter,Arial,
 @media(min-width:761px) and (max-width:1050px){header.nav .navlinks{display:flex;gap:clamp(6px,1vw,12px);font-size:clamp(.58rem,.72vw,.7rem)}header.nav{width:96%;padding:0 12px}header.nav .brand img{width:39px;height:39px}header.nav .menu-toggle{display:none}.archive-world .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){header.nav{height:54px;top:8px;padding:0 13px;width:calc(100% - 16px)}header.nav .brand img{width:36px;height:36px}header.nav .navlinks{display:none}header.nav .menu-toggle{display:block;padding:8px 12px;color:white;background:#ffffff13;border:1px solid #ffffff70;border-radius:99px;font-size:.7rem;font-weight:800;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}header.nav .menu{top:62px;right:0;max-height:calc(100vh - 80px);overflow-y:auto;background:rgba(14,14,18,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:#ffffff80}.archive-world>.world-art{background-position:35% center}.archive-world>.art-one{background-position:25% center}.archive-world main{padding:78px 5vw 2rem}.archive-world .grid{grid-template-columns:1fr}.archive-world .card{min-height:150px}.archive-world .portrait{width:90px;height:120px;flex-basis:90px}}@media(prefers-reduced-motion:reduce){.archive-world .card,.archive-world .button{transition:none}}
   </style>
- </head>
+ 
+<script>document.documentElement.classList.add('da-nav-pending');</script>
+<style>html.da-nav-pending body>header.nav,html.da-nav-pending body>header.top,html.da-nav-pending body>header.topbar,html.da-nav-pending body>header.site-nav,html.da-nav-pending body>header.manga-shared-nav,html.da-nav-pending body>header:not(:has(h1,h2,h3)),html.da-nav-pending body>nav{visibility:hidden!important}</style>
+<link rel="stylesheet" href="/assets/da-sitewide-navigation.css?v=20261130.1">
+<script src="/assets/da-sitewide-navigation.js" defer></script>
+</head>
  <body>
   <header class="nav">
    <a class="brand" href="/">
