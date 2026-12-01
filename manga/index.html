@@ -298,6 +298,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             <span class="alphabet-label">Browse by title<br><small>Popularity-ordered scan; results may be incomplete</small></span>
             <div class="alphabet-index" role="group" aria-label="Filter by first letter">
                 <button type="button" class="letter-button is-active" data-letter="" aria-pressed="true">ALL</button>
+                <button type="button" class="letter-button" data-letter="0-9" aria-pressed="false">0–9</button>
                 <span class="alphabet-letters"></span>
             </div>
         </div>
@@ -433,7 +434,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
 
         async function fetchAniListManga(page, search, countries, genre, perPage = MANGA_PAGE_SIZE) {
             const declarations = ['$page: Int!', '$perPage: Int!', '$sort: [MediaSort!]!'];
-            const args = ['type: MANGA', 'isAdult: false', 'genre_not_in: ["Ecchi", "Hentai"]', 'sort: $sort'];
+            const args = ['type: MANGA', 'format_in: [MANGA, ONE_SHOT]', 'isAdult: false', 'genre_not_in: ["Ecchi", "Hentai"]', 'sort: $sort'];
             const variables = { page, perPage, sort: search ? ['SEARCH_MATCH'] : ['POPULARITY_DESC'] };
             if (search) { declarations.push('$search: String!'); args.push('search: $search'); variables.search = search; }
             if (countries?.length) { declarations.push('$countries: [CountryCode!]!'); args.push('countryOfOrigin_in: $countries'); variables.countries = countries; }
@@ -497,7 +498,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
         function titleStartsWithLetter(item, letter) {
             const title = item.title?.english || item.title?.romaji || item.title?.native || '';
             const first = title.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/^[^a-z0-9]+/i, '').charAt(0).toUpperCase();
-            return first === letter;
+            return letter === '0-9' ? /^[0-9]$/.test(first) : first === letter;
         }
 
         function showMangaMessage(text) {
@@ -547,7 +548,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 mangaCurrentPage = page;
                 mangaHasNextPage = Boolean(mangaLetterHistory[page] || cached.hasMore);
                 renderManga(normalizeAniListManga(cached.items), false);
-                updateMangaPagination(false, false, `Page ${page} · titles beginning with ${mangaLetter}`);
+                updateMangaPagination(false, false, `Page ${page} · titles beginning with ${mangaLetter === '0-9' ? '0–9' : mangaLetter}`);
                 mangaLoading = false;
                 return;
             }
@@ -576,10 +577,10 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 mangaLetterHistory[page - 1] = { items, nextApiPage: cursor, apiHasNext: hasNext, buffer, hasMore: hasNext || buffer.length > 0 };
                 mangaCurrentPage = page;
                 mangaHasNextPage = Boolean(mangaLetterHistory[page] || mangaLetterHistory[page - 1].hasMore);
-                if (!items.length) showMangaMessage(`No titles beginning with ${mangaLetter} found in this scan. Use Next to scan more if available.`);
+                if (!items.length) showMangaMessage(`No titles beginning with ${mangaLetter === '0-9' ? '0–9' : mangaLetter} found in this scan. Use Next to scan more if available.`);
                 else renderManga(normalizeAniListManga(items), false);
                 const suffix = scanLimitReached ? ' · browse limit reached; refine your search' : hasNext && scanned >= LETTER_SCAN_LIMIT ? ' · more matches may be available' : '';
-                updateMangaPagination(false, false, `Page ${page} · ${items.length} titles beginning with ${mangaLetter}${suffix}`);
+                updateMangaPagination(false, false, `Page ${page} · ${items.length} titles beginning with ${mangaLetter === '0-9' ? '0–9' : mangaLetter}${suffix}`);
             } catch (error) {
                 if (requestId !== mangaRequestId) return;
                 console.error('Manga letter browse unavailable:', error);
