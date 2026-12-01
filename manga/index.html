@@ -352,9 +352,9 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
         const MANGA_PAGE_SIZE = 24;
         let mangaCurrentPage = 0;
         let mangaHasNextPage = false;
-        let mangaTotalResults = 0;
         let mangaSearchTerm = '';
         let mangaLoading = false;
+        let mangaRequestId = 0;
 
         function updateMangaPagination(loading = false, error = false) {
             const button = document.getElementById('load-more-manga');
@@ -368,16 +368,17 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             } else if (loading) {
                 status.textContent = loaded ? `Showing ${loaded} titles. Loading more…` : 'Loading manga…';
             } else if (mangaHasNextPage) {
-                status.textContent = mangaTotalResults ? `Showing ${loaded} of ${mangaTotalResults} titles.` : `Showing ${loaded} titles.`;
+                status.textContent = `Showing ${loaded} titles.`;
             } else if (loaded) {
-                status.textContent = mangaTotalResults && loaded < mangaTotalResults ? `Showing ${loaded} titles. No more pages are available right now.` : `All ${loaded} available titles loaded.`;
+                status.textContent = `Showing ${loaded} titles. No more pages available.`;
             } else {
                 status.textContent = '';
             }
         }
 
         async function loadMangaPage({ page = 1, search = '', append = false } = {}) {
-            if (mangaLoading) return;
+            if (append && mangaLoading) return;
+            const requestId = ++mangaRequestId;
             mangaLoading = true;
             mangaSearchTerm = search;
             const grid = document.getElementById('manga-grid');
@@ -385,7 +386,6 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             if (!append) {
                 mangaCurrentPage = 0;
                 mangaHasNextPage = false;
-                mangaTotalResults = 0;
                 grid.innerHTML = '<p style="text-align:center;color:#777;width:100%;">Loading manga…</p>';
             }
             updateMangaPagination(true);
@@ -395,6 +395,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             try {
                 const variables = search ? { page, search } : { page };
                 const result = await fetchAniListManga(query, variables);
+                if (requestId !== mangaRequestId) return;
                 const items = result.media || [];
                 if (!items.length && !append) {
                     grid.innerHTML = `<p style="text-align:center;color:#777;width:100%;">${search ? 'No manga found for that search.' : 'No catalogue entries are available right now.'}</p>`;
@@ -403,15 +404,17 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 }
                 mangaCurrentPage = page;
                 mangaHasNextPage = Boolean(result.pageInfo?.hasNextPage);
-                mangaTotalResults = Number(result.pageInfo?.total) || 0;
                 updateMangaPagination(false);
             } catch (e) {
+                if (requestId !== mangaRequestId) return;
                 console.error(search ? 'Manga search unavailable:' : 'Manga catalogue unavailable:', e);
                 if (!append) grid.innerHTML = `<p style="text-align:center;color:#aaa;width:100%;">${search ? 'Search' : 'Manga catalogue'} unavailable right now. Please try again later.</p>`;
                 updateMangaPagination(false, true);
             } finally {
-                mangaLoading = false;
-                button.disabled = false;
+                if (requestId === mangaRequestId) {
+                    mangaLoading = false;
+                    button.disabled = false;
+                }
             }
         }
 
@@ -438,7 +441,8 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 card.className = 'manga-card';
                 card.setAttribute('role', 'button');
                 card.setAttribute('tabindex', '0');
-                card.setAttribute('aria-label', `Open ${manga.title} on MangaFire`);
+                const hasMatch = MANGAFIRE_TITLE_URLS.has(normalizeMangaTitle(manga.title));
+                card.setAttribute('aria-label', hasMatch ? `Open ${manga.title} on MangaFire` : `Check MangaFire availability for ${manga.title}`);
                 const openReader = () => openMangaFire(manga.title);
                 card.addEventListener('click', openReader);
                 card.addEventListener('keydown', event => {
