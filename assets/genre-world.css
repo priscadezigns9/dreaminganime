@@ -1,0 +1,39 @@
+/* Dreaming Anime genre editions — shared cinematic system aligned to the live homepage. */
+:root{--genre-ink:#080809;--genre-orange:#ff7800;--genre-edge:#ffffff65;--genre-ease:cubic-bezier(.2,.75,.2,1)}
+html{background:var(--genre-ink);scroll-behavior:smooth}
+body{position:relative;isolation:isolate;min-height:100vh;margin:0;background:var(--genre-ink);color:#fff;font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,10,.58),rgba(7,7,10,.76) 45%,rgba(7,7,10,.92)),url('/assets/follow-the-spark/anime-scene-01.webp') center top/cover no-repeat;filter:saturate(.82)}
+body>*{position:relative;z-index:1}
+.jp{display:none!important}
+.hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:min(78svh,850px);padding:120px 7vw 72px;box-sizing:border-box;text-align:center;background:linear-gradient(90deg,rgba(4,4,6,.5),rgba(4,4,6,.3) 45%,rgba(4,4,6,.67)),linear-gradient(180deg,rgba(4,4,6,.25),rgba(4,4,6,.65)),url('/assets/follow-the-spark/anime-scene-01.webp') center 42%/cover no-repeat;border-bottom:1px solid rgba(255,255,255,.12)}
+.hero>div,.hero-content{position:relative;z-index:2;width:min(100%,900px);margin:auto;padding:clamp(24px,5vw,52px);text-align:center;text-wrap:pretty}
+.eyebrow,.hero .eyebrow{display:inline-block;color:#ffad5b;font:700 .72rem 'Space Mono',monospace;letter-spacing:.17em;text-transform:uppercase}
+.hero h1{margin:.28em 0 .12em;color:var(--genre-orange);font-family:Inter,Arial,sans-serif;font-size:clamp(3.2rem,10vw,8.2rem);font-style:italic;font-weight:950;letter-spacing:-.075em;line-height:.88;text-shadow:0 10px 40px rgba(0,0,0,.45);text-wrap:balance;font-family:Inter,Arial,sans-serif!important;font-size:clamp(3.2rem,10vw,8.2rem)!important;color:var(--genre-orange)!important}
+.hero p{margin:18px 0 0;color:rgba(255,255,255,.78);font:700 clamp(.76rem,1.4vw,1.1rem) 'Space Mono',monospace;letter-spacing:.15em;text-transform:uppercase;text-wrap:pretty}
+.section{position:relative;z-index:2;width:min(100%,1300px);margin:0 auto;padding:clamp(54px,7vw,92px) clamp(18px,6vw,80px);box-sizing:border-box}
+.title,.section-title{margin:0 0 clamp(22px,3vw,38px);padding:0;border:0;color:var(--genre-orange);font-family:Inter,Arial,sans-serif;font-size:clamp(1.9rem,4.1vw,3.5rem);font-style:italic;font-weight:950;letter-spacing:-.055em;line-height:.98;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:clamp(14px,2vw,24px);align-items:stretch}
+.card{position:relative;min-width:0;padding:clamp(18px,2.4vw,28px);overflow:hidden;border:1px solid var(--genre-edge);border-radius:22px;background:linear-gradient(135deg,rgba(52,51,56,.42),rgba(12,12,16,.65));box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.19);backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);transition:transform .35s var(--genre-ease),border-color .3s ease,background-color .3s ease,box-shadow .35s ease}
+.card h3{margin:.55rem 0 .7rem;color:#fff;font-family:Inter,Arial,sans-serif;font-size:clamp(1.2rem,2vw,1.75rem);font-weight:850;letter-spacing:-.04em;line-height:1.08;text-wrap:pretty}
+.card p{margin:.5rem 0 1rem;color:rgba(255,255,255,.76);font-size:.96rem;line-height:1.65;text-wrap:pretty}
+.card .tag{display:block;margin:0;color:#ffad5b;font:700 .68rem 'Space Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+.card img{display:block;max-width:100%;height:auto;object-fit:cover}
+.card.era-card img{width:100%;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:center;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:#111}
+.card.era-card{display:flex;flex-direction:column}
+.card.era-card p{flex:1}
+.button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:11px 17px;border:1px solid rgba(255,177,99,.78);border-radius:999px;background:linear-gradient(180deg,#ff9421,#f56800);color:#fff;text-decoration:none;font:800 .76rem 'Space Mono',monospace;letter-spacing:.025em;text-align:center;box-shadow:0 5px 18px rgba(255,114,0,.22);transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+.slider-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+.slider{display:flex;flex:1;min-width:0;gap:clamp(12px,1.5vw,20px);overflow-x:auto;overflow-y:hidden;padding:4px 2px 16px;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(255,120,0,.75) rgba(255,255,255,.1)}
+.slide{position:relative;flex:0 0 clamp(205px,22vw,275px);min-width:0;scroll-snap-align:start;overflow:hidden;border:1px solid rgba(255,255,255,.27);border-radius:20px;background:linear-gradient(135deg,rgba(52,51,56,.46),rgba(12,12,16,.7));box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .3s var(--genre-ease),border-color .3s ease}
+.slide a{display:flex;flex-direction:column;height:100%;color:#fff;text-decoration:none}
+.slide img{display:block;width:100%;height:clamp(260px,31vw,370px);object-fit:cover;object-position:center;background:#111}
+.slide-name{display:block;padding:13px 15px 15px;font-weight:800;line-height:1.25;text-wrap:pretty}
+.arrow{display:grid;flex:0 0 46px;width:46px;height:46px;place-items:center;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(17,17,20,.76);color:#fff;font-size:1.15rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+footer{position:relative;z-index:2;padding:24px 18px 30px;border-top:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.65);font:700 .68rem 'Space Mono',monospace;letter-spacing:.08em;text-align:center}
+.mimi-mascot{display:none!important}
+.back-link{display:none!important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffad5b;outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-5px);border-color:rgba(255,173,91,.72);box-shadow:0 22px 46px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}.slide:hover{transform:translateY(-4px);border-color:rgba(255,173,91,.76)}.button:hover,.btn:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,114,0,.35)}.arrow:hover{transform:translateY(-1px);background:rgba(255,120,0,.3);border-color:#ffad5b}}
+@media(max-width:760px){.hero{min-height:72svh;padding:96px 18px 52px;background-position:42% center}.hero>div,.hero-content{padding:18px 12px}.hero h1{font-size:clamp(3.3rem,16vw,6rem);letter-spacing:-.065em}.hero p{font-size:.7rem;letter-spacing:.1em}.section{padding:50px 18px}.title,.section-title{font-size:clamp(1.8rem,9vw,2.7rem);margin-bottom:22px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.card{border-radius:18px;padding:18px}.card.era-card img{aspect-ratio:4/5}.slider-wrap{gap:8px}.slider{gap:12px}.slide{flex-basis:min(72vw,260px);border-radius:17px}.slide img{height:clamp(245px,70vw,330px)}.arrow{flex-basis:40px;width:40px;height:40px}.button,.btn{min-height:46px}.card p{font-size:.92rem}}
+@media(max-width:420px){.section{padding-inline:15px}.grid{grid-template-columns:1fr}.slide{flex-basis:74vw}.arrow{flex-basis:36px;width:36px;height:36px}.hero h1{font-size:clamp(3.1rem,15vw,4.4rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.slide,.button,.btn,.arrow{transition:none!important}.slider{scroll-behavior:auto}}
