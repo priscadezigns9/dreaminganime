@@ -293,7 +293,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             </label>
         </div>
         <div class="alphabet-wrap">
-            <span class="alphabet-label">Browse by title<br><small>Search-based, may not show every title</small></span>
+            <span class="alphabet-label">Browse by title<br><small>Popularity-ordered scan; results may be incomplete</small></span>
             <div class="alphabet-index" role="group" aria-label="Filter by first letter">
                 <button type="button" class="letter-button is-active" data-letter="" aria-pressed="true">ALL</button>
                 <span class="alphabet-letters"></span>
@@ -552,7 +552,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
             let hasNext = page === 1 ? true : Boolean(mangaLetterHistory[page - 2]?.apiHasNext);
             let buffer = page === 1 ? [] : [...(mangaLetterHistory[page - 2]?.buffer || [])];
             const matches = [...buffer];
-            const query = filters.search || mangaLetter;
+            const query = filters.search || null;
             let scanned = 0;
             try {
                 while (matches.length < MANGA_PAGE_SIZE && hasNext && scanned < LETTER_SCAN_LIMIT) {
@@ -571,7 +571,7 @@ header.da-site-nav nav.da-navlinks{position:static;top:auto;padding:0;border:0;b
                 mangaLetterHistory[page - 1] = { items, nextApiPage: cursor, apiHasNext: hasNext, buffer, hasMore: hasNext || buffer.length > 0 };
                 mangaCurrentPage = page;
                 mangaHasNextPage = Boolean(mangaLetterHistory[page] || mangaLetterHistory[page - 1].hasMore);
-                if (!items.length) showMangaMessage(`No titles beginning with ${mangaLetter} found in these search results.`);
+                if (!items.length) showMangaMessage(`No titles beginning with ${mangaLetter} found in this scan. Use Next to scan more if available.`);
                 else renderManga(normalizeAniListManga(items), false);
                 const suffix = hasNext && scanned >= LETTER_SCAN_LIMIT ? ' · more matches may be available' : '';
                 updateMangaPagination(false, false, `Page ${page} · ${items.length} titles beginning with ${mangaLetter}${suffix}`);
