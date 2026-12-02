@@ -201,3 +201,15 @@
 .hero-copy h1{font-family:"Dreaming Hero",Inter,Arial,sans-serif;font-weight:900}
 /* Keep the wallpaper panel lower on phone screens, without changing its height. */
 @media(max-width:650px){.hero>.gallery{margin-top:95px}}
+
+/* Match the final headline to the bundled homepage headline. */
+.ending h2{font-family:"Dreaming Hero",Inter,Arial,sans-serif;font-weight:900}
+/* The closing social links appear beneath the shop button on phones only. */
+.ending-socials{display:none}
+@media(max-width:650px){
+ .ending-socials{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+ .ending-socials .ending-social-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff80;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 14px #0005}
+ .ending-socials .ending-social-link svg{width:20px;height:20px;display:block}
+ .ending-socials .ending-social-link:hover,.ending-socials .ending-social-link:focus-visible{color:#ffad5b;border-color:#ffad5b;background:#ff780034}
+ #mimi-launcher{bottom:max(20px,env(safe-area-inset-bottom,0px))!important}
+}
