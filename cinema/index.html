@@ -228,6 +228,7 @@
         }
 
         function trySource(){
+            if (!window.DAConsent || !window.DAConsent.allows('video')) { if (window.DAConsent) window.DAConsent.open('video'); return; }
             clearTimeout(fallbackTimer);
             if(attemptIndex >= SOURCES.length){
                 document.getElementById('player-container').innerHTML = `
