@@ -69,7 +69,11 @@ body>footer{position:relative;margin-top:0!important;padding:25px max(5vw,calc((
 <style>html.da-nav-pending body>header.nav,html.da-nav-pending body>header.top,html.da-nav-pending body>header.topbar,html.da-nav-pending body>header.site-nav,html.da-nav-pending body>header.manga-shared-nav,html.da-nav-pending body>header:not(:has(h1,h2,h3)),html.da-nav-pending body>nav{visibility:hidden!important}</style>
 <link rel="stylesheet" href="/assets/da-sitewide-navigation.css?v=20261130.1">
 <script src="/assets/da-sitewide-navigation.js?v=privacy20261202" defer></script>
-</head>
+<style id="review-vault-background-fix">
+/* Show the Review Vault scene behind page content while keeping hero artwork intact. */
+body{position:relative;isolation:isolate!important}
+body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(7,8,12,.72),rgba(7,8,12,.43)),linear-gradient(180deg,rgba(7,8,12,.12),rgba(7,8,12,.82) 75%,#08090df2),url('/assets/follow-the-spark/anime-scene-02.webp') center center / cover no-repeat!important}
+</style></head>
  <body>
   <header class="nav">
    <a class="brand" href="/">
