@@ -68,7 +68,7 @@
       }
       statuses.forEach((el) => { el.textContent = ''; el.hidden = true; });
       const label = formatDate(data.updated_at, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-      updateEls.forEach((el) => { el.textContent = label ? `Feed refreshed ${label}` : ''; });
+      updateEls.forEach((el) => { el.textContent = label ? `Feed refreshed ${label} AST` : ''; });
     } catch (_) {
       containers.forEach((el) => el.setAttribute('aria-busy', 'false'));
       statuses.forEach((el) => { el.textContent = 'The news feed is temporarily unavailable. Please try again soon.'; el.hidden = false; });
