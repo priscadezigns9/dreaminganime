@@ -1,5 +1,136 @@
 {
-  "source": {"name": "Anime News Network", "url": "https://www.animenewsnetwork.com/", "feed_url": "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"},
-  "updated_at": null,
-  "items": []
+  "source": {
+    "name": "Anime News Network",
+    "url": "https://www.animenewsnetwork.com/",
+    "feed_url": "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"
+  },
+  "updated_at": "2026-12-02T20:41:02.670885Z",
+  "items": [
+    {
+      "title": "Girl Crush TV Anime Unveils Main Staff at Pine Jam",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/girl-crush-tv-anime-unveils-main-staff-at-pine-jam/.244413",
+      "summary": "Flower and Asura's Ayumu Uwano helms K-pop-themed story scripted by BEASTARS' Nanami Higuchi",
+      "published_at": "2026-12-02T15:56:54Z",
+      "category": "Anime"
+    },
+    {
+      "title": "The One Piece Anime Remake's Trailer Confirms Return of More Voices, February 4 Global Debut",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/the-one-piece-anime-remake-trailer-confirms-return-of-more-voices-february-4-global-debut/.244410",
+      "summary": "Zoro, Nami, Usopp, Sanji, Shanks retain Japanese cast",
+      "published_at": "2026-12-02T15:31:07Z",
+      "category": "Anime"
+    },
+    {
+      "title": "GKIDS Releases The Imaginary Anime Film on 4K UHD Blu-ray in February",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/gkids-releases-the-imaginary-anime-film-on-4k-uhd-blu-ray-in-february/.244383",
+      "summary": "Release includes Netflix English dub",
+      "published_at": "2026-12-02T14:28:59Z",
+      "category": "Anime"
+    },
+    {
+      "title": "New Spice & Wolf Season 2's Latest Video Reveals More Cast, Theme Song Artists, January 13 Debut",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/new-spice-and-wolf-season-2-latest-video-reveals-more-cast-theme-song-artists-january-13-debut/.244400",
+      "summary": "Megumi Han joins anime's cast; Saucy Dog, Laura day romance perform opening, ending songs",
+      "published_at": "2026-12-02T11:28:06Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Reincarnation in the Game World Dan-Katsu Anime's New Video Unveils More Cast & Staff, January 9 Debut",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/reincarnation-in-the-game-world-dan-katsu-anime-new-video-unveils-more-cast-and-staff-january-9-/.244399",
+      "summary": "Hinaki Yano, Minako Kotobuki, Hōchū Ōtsuka join anime's cast",
+      "published_at": "2026-12-02T10:18:12Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Yurayura Q TV Anime's Teaser Reveals Cast, Staff, April 2027 Debut",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/yurayura-q-tv-anime-teaser-reveals-cast-staff-april-2027-debut/.244398",
+      "summary": "Riko Akechi, Katsumi Fukuhara star in Studio Elle anime",
+      "published_at": "2026-12-02T09:18:12Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Living It Up in Another World Until I Get Bored Anime's New Video Unveils Cast & Staff, January 7 Debut",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/living-it-up-in-another-world-until-i-get-bored-anime-new-video-unveils-cast-and-staff-january-7-/.244390",
+      "summary": "Anime's opening song \"G・U・M\" by BRIEMEN also revealed",
+      "published_at": "2026-12-02T06:37:07Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Masaaki Yuasa's Anime Sketchbook Gets English Release on January 5",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-01/masaaki-yuasa-anime-sketchbook-gets-english-release-on-january-5/.244380",
+      "summary": "Featuring 900 color sketches from director of Mind Game, The Tatami Galaxy, Devilman Crybaby, Inu-Oh",
+      "published_at": "2026-12-02T03:45:52Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Shinkalion Franchise Gets Shinkalion Trads Net Anime",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-01/shinkalion-franchise-gets-shinkalion-trads-net-anime/.244384",
+      "summary": "Comedy debuts on December 11",
+      "published_at": "2026-12-02T03:19:50Z",
+      "category": "Anime"
+    },
+    {
+      "title": "30th Detective Conan Film Reveals Title, April 16 Opening",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-01/30th-detective-conan-film-reveals-title-april-16-opening/.244373",
+      "summary": "Detective Conan: The Two Great Detectives teases both Conan Edogawa, Shinichi Kudō",
+      "published_at": "2026-12-02T00:33:58Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Marriage Toxin Season 2's Main Video Unveils More Cast, Theme Songs, January 5 Debut",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-01/marriage-toxin-season-2-main-video-unveils-more-cast-theme-songs-january-5-debut/.244368",
+      "summary": "Sayumi Suzushiro, Riko Akechi, Katsuyuki Konishi, more join cast",
+      "published_at": "2026-12-01T15:34:13Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Sato Kanae's Romance Manga Make It an Eternity Gets TV Anime",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-01/sato-kanae-romance-manga-make-it-an-eternity-gets-tv-anime/.244363",
+      "summary": "Series featuring shut-in girl, male hosts ran from 2011-2024",
+      "published_at": "2026-12-01T11:39:05Z",
+      "category": "Anime"
+    },
+    {
+      "title": "One-Punch Man Season 3's Part 2 Reveals 2nd Video, More Cast, January 9 Debut",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-01/one-punch-man-season-3-part-2-reveals-2nd-video-more-cast-january-9-debut/.244362",
+      "summary": "Yōko Hikasa, Mitsuo Iwata join cast",
+      "published_at": "2026-12-01T11:12:04Z",
+      "category": "Anime"
+    },
+    {
+      "title": "A girl who can't speak thinks 'she is too kind' Manga Gets TV Anime",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-01/a-girl-who-cant-speak-thinks-she-is-too-kind-manga-gets-tv-anime/.244361",
+      "summary": "Ichi Yamura's 2019-24 comedy of mute girl, classmate who can read minds",
+      "published_at": "2026-12-01T10:14:40Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Neko Neko Sangokushi Manga by Meow Meow Japanese History's Kenji Sonishi Gets TV Anime",
+      "url": "https://www.animenewsnetwork.com/news/2026-11-30/neko-neko-sangokushi-manga-by-meow-meow-japanese-history-kenji-sonishi-gets-tv-anime/.244350",
+      "summary": "Anime with cats as characters of Romance of the Three Kingdoms debuts on January 18",
+      "published_at": "2026-12-01T04:41:16Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Crunchyroll's Anime Nights Screens The Guy She Was Interested In Wasn't a Guy at All, More on December 14",
+      "url": "https://www.animenewsnetwork.com/news/2026-11-30/crunchyroll-anime-nights-screens-the-guy-she-was-interested-in-wasnt-a-guy-at-all-more-on-december-/.244341",
+      "summary": "MASHLE: MAGIC AND MUSCLES , Sekiro: No Defeat , The World's Finest Assassin , more to also screen at event",
+      "published_at": "2026-12-01T02:56:55Z",
+      "category": "Anime"
+    },
+    {
+      "title": "5th Gegege no Kitarō TV Anime Gets New Sequel Short Next Fall",
+      "url": "https://www.animenewsnetwork.com/news/2026-11-30/5th-gegege-no-kitaro-tv-anime-gets-new-sequel-short-next-fall/.244334",
+      "summary": "\"101st tale\" marks TV anime's 20th anniversary with returning lead voice, lead staff",
+      "published_at": "2026-11-30T12:39:49Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Netflix to Stream 4 Evangelion Anime Films Worldwide From December 18",
+      "url": "https://www.animenewsnetwork.com/news/2026-11-30/netflix-to-stream-4-evangelion-anime-films-worldwide-from-december-18/.244331",
+      "summary": "Netflix to stream Evangelion: 1.11 You Are (Not) Alone, Evangelion: 2.22 You Can (Not) Advance, Evangelion: 3.33 You Can (Not) Redo, Evangelion: 3.0+1.01: Thrice Upon A Time",
+      "published_at": "2026-11-30T12:32:25Z",
+      "category": "Anime"
+    }
+  ]
 }
