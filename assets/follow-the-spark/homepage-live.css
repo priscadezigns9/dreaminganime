@@ -200,7 +200,7 @@
 @font-face{font-family:"Dreaming Hero";src:url("/assets/follow-the-spark/inter-black-italic.woff2") format("woff2");font-style:italic;font-weight:900;font-display:swap}
 .hero-copy h1{font-family:"Dreaming Hero",Inter,Arial,sans-serif;font-weight:900}
 /* Keep the wallpaper panel lower on phone screens, without changing its height. */
-@media(max-width:650px){.hero>.gallery{margin-top:95px}}
+@media(max-width:650px){.hero>.gallery{margin-top:145px}}
 
 /* Match the final headline to the bundled homepage headline. */
 .ending h2{font-family:"Dreaming Hero",Inter,Arial,sans-serif;font-weight:900}
