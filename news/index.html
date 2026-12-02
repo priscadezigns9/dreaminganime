@@ -13,6 +13,7 @@
     :root{color-scheme:dark;--news-ink:#f5f1ec;--news-muted:#c7c0ba;--news-line:#ffffff22;--news-panel:#17171d;--news-accent:#ff9850}
     *{box-sizing:border-box}
     body{margin:0;background:#0d0d12;color:var(--news-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,9,.65),rgba(8,8,9,.46) 50%,rgba(8,8,9,.65)),url("/assets/follow-the-spark/anime-scene-01.webp") center center/cover no-repeat}
     .news-shell{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:118px 0 96px}
     .news-intro{max-width:760px;margin-bottom:34px}
     .news-kicker{color:var(--news-accent);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
@@ -23,7 +24,7 @@
     .news-credit a{color:var(--news-ink);text-underline-offset:3px}
     .news-updated{text-align:right}
     .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .anime-news-card{display:flex;flex-direction:column;min-height:220px;padding:22px;border:1px solid var(--news-line);border-radius:17px;background:linear-gradient(145deg,#1a1a22,#121217);transition:border-color .2s ease,transform .2s ease}
+    .anime-news-card{display:flex;flex-direction:column;min-height:220px;padding:22px;border:1px solid var(--news-line);border-radius:17px;background:linear-gradient(145deg,rgba(26,26,34,.90),rgba(18,18,23,.93));transition:border-color .2s ease,transform .2s ease}
     .anime-news-card:hover{border-color:#ff985077;transform:translateY(-2px)}
     .anime-news-meta{color:var(--news-accent);font-size:.74rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
     .anime-news-card h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.16rem,2.1vw,1.55rem);line-height:1.28;margin:0 0 12px}
