@@ -1,0 +1,33 @@
+name: Refresh Anime News
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-anime-news
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Refresh cached RSS headlines
+        run: python3 scripts/refresh-anime-news.py
+      - name: Commit updated feed cache
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/anime-news.json
+          if git diff --cached --quiet; then
+            echo 'No feed changes to publish.'
+            exit 0
+          fi
+          git commit -m 'Refresh cached anime headlines'
+          git push

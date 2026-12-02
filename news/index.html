@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime News | Dreaming Anime</title>
+  <meta name="description" content="Fresh anime headlines, updated throughout the day and linked to their original source.">
+  <link rel="canonical" href="https://dreaminganime.com/news/">
+  <link rel="stylesheet" href="/assets/da-sitewide-navigation.css?v=20261130.1">
+  <script>document.documentElement.classList.add('da-nav-pending');</script>
+  <style>html.da-nav-pending body>header.nav,html.da-nav-pending body>header.da-site-nav{visibility:hidden!important}</style>
+  <style>
+    :root{color-scheme:dark;--news-ink:#f5f1ec;--news-muted:#c7c0ba;--news-line:#ffffff22;--news-panel:#17171d;--news-accent:#ff9850}
+    *{box-sizing:border-box}
+    body{margin:0;background:#0d0d12;color:var(--news-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    .news-shell{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:64px 0 96px}
+    .news-intro{max-width:760px;margin-bottom:34px}
+    .news-kicker{color:var(--news-accent);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.7rem,7vw,5.8rem);line-height:.98;letter-spacing:-.045em;margin:0 0 18px}
+    .news-intro>p:last-child{max-width:620px;color:var(--news-muted);font-size:1.05rem;line-height:1.65;margin:0}
+    .news-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--news-line);padding:17px 0 15px;margin-bottom:8px}
+    .news-credit,.news-updated{font-size:.83rem;color:var(--news-muted);margin:0;line-height:1.5}
+    .news-credit a{color:var(--news-ink);text-underline-offset:3px}
+    .news-updated{text-align:right}
+    .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .anime-news-card{display:flex;flex-direction:column;min-height:220px;padding:22px;border:1px solid var(--news-line);border-radius:17px;background:linear-gradient(145deg,#1a1a22,#121217);transition:border-color .2s ease,transform .2s ease}
+    .anime-news-card:hover{border-color:#ff985077;transform:translateY(-2px)}
+    .anime-news-meta{color:var(--news-accent);font-size:.74rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+    .anime-news-card h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.16rem,2.1vw,1.55rem);line-height:1.28;margin:0 0 12px}
+    .anime-news-card h3 a{color:var(--news-ink);text-decoration:none;text-underline-offset:4px}
+    .anime-news-card h3 a:hover,.anime-news-card h3 a:focus-visible{text-decoration:underline;text-decoration-color:var(--news-accent)}
+    .anime-news-summary{color:var(--news-muted);font-size:.94rem;line-height:1.6;margin:0 0 22px}
+    .anime-news-source{margin-top:auto;width:max-content;color:var(--news-ink);font-size:.8rem;font-weight:700;text-underline-offset:4px}
+    .anime-news-source:hover{color:var(--news-accent)}
+    .news-status{color:var(--news-muted);padding:20px 0;line-height:1.55}
+    .news-back{display:inline-block;margin-top:34px;color:var(--news-ink);font-weight:700;text-underline-offset:4px}
+    .news-back:hover{color:var(--news-accent)}
+    @media(max-width:680px){.news-shell{width:min(100% - 28px,1120px);padding:46px 0 72px}.news-grid{grid-template-columns:1fr}.anime-news-card{min-height:0;padding:19px}.news-toolbar{align-items:flex-start;flex-direction:column;gap:7px}.news-updated{text-align:left}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <script src="/assets/da-sitewide-navigation.js?v=privacy20261202" defer></script>
+  <script src="/assets/anime-news.js?v=20261202" defer></script>
+</head>
+<body>
+  <header class="nav"><a class="brand" href="/" aria-label="Dreaming Anime home"><img alt="Dreaming Anime" src="/logos/dreaming-anime-logo-round.png"></a></header>
+  <main class="news-shell">
+    <header class="news-intro">
+      <p class="news-kicker">Fresh from the anime world</p>
+      <h1>Anime News</h1>
+      <p>New announcements, trailers, release updates and more, with each headline linked back to its original report.</p>
+    </header>
+    <div class="news-toolbar">
+      <p class="news-credit">News Provided by <a href="https://www.animenewsnetwork.com/" target="_blank" rel="noopener noreferrer">Anime News Network</a></p>
+      <p class="news-updated" data-anime-news-updated></p>
+    </div>
+    <p class="news-status" data-anime-news-status role="status" aria-live="polite">Loading the latest headlines…</p>
+    <div class="news-grid" data-anime-news data-limit="18" aria-label="Latest anime headlines" aria-busy="true"></div>
+    <a class="news-back" href="/">← Back to Dreaming Anime</a>
+  </main>
+  <footer style="border-top:1px solid #ffffff22;padding:20px;text-align:center;color:#c7c0ba;font-size:.85rem"><a href="/legal/privacy/" style="color:inherit;margin:0 9px">Privacy</a><a href="/legal/terms/" style="color:inherit;margin:0 9px">Terms</a><span style="display:block;margin-top:12px">© 2026 Dreaming Anime</span></footer>
+</body>
+</html>

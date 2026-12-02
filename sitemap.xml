@@ -1695,4 +1695,10 @@
 <url>
 <loc>https://dreaminganime.com/review/Uglymug-Epicfighter/</loc>
 </url>
+  <url>
+    <loc>https://dreaminganime.com/news/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
