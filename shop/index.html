@@ -96,6 +96,8 @@
         .img-container { height: 320px; background: #111; overflow: hidden; position: relative; }
         .img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
         .product-card:hover .img-container img { transform: scale(1.08); }
+        .img-container.keychain-image { background: #fff; padding: 10px; }
+        .img-container.keychain-image img { object-fit: contain; }
 
         .card-content { padding: 20px; }
         .product-cat { color: var(--primary); font-size: 0.75rem; font-weight: 900; text-transform: uppercase; margin-bottom: 5px; opacity: 0.8; }
@@ -310,7 +312,7 @@
             const grid = document.getElementById('product-grid');
             grid.innerHTML = list.map(p => `
                 <div class="product-card">
-                    <div class="img-container">
+                    <div class="img-container${p.category === 'Keychains' ? ' keychain-image' : ''}">
                         <img src="${p.image_url}" alt="${p.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='https://via.placeholder.com/400?text=Image+Loading...'">
                     </div>
                     <div class="card-content">
