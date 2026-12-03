@@ -119,6 +119,16 @@
 <style>html.da-nav-pending body>header.nav,html.da-nav-pending body>header.top,html.da-nav-pending body>header.topbar,html.da-nav-pending body>header.site-nav,html.da-nav-pending body>header.manga-shared-nav,html.da-nav-pending body>header:not(:has(h1,h2,h3)),html.da-nav-pending body>nav{visibility:hidden!important}</style>
 <link rel="stylesheet" href="/assets/da-sitewide-navigation.css?v=20261130.1">
 <script src="/assets/da-sitewide-navigation.js?v=privacy20261202" defer></script>
+
+    <style id="shop-guide-layout">
+        .shop-guide { width: min(100%, 1400px); margin: 0 auto; padding: 0 5% 64px; }
+        .shop-guide h2 { margin: 0 0 24px; color: var(--primary); font-family: var(--font-heading); font-size: clamp(2rem, 3.4vw, 2.75rem); letter-spacing: 1.5px; line-height: 1.15; text-align: center; }
+        .shop-faq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .shop-faq > div { min-width: 0; padding: 24px; border: 1px solid rgba(255,107,0,.2); border-radius: 15px; background: var(--card-bg); }
+        .shop-faq h3 { margin: 0 0 9px; color: #fff; font-size: 1rem; line-height: 1.4; }
+        .shop-faq p { margin: 0; color: #dfdfdf; font-size: .94rem; line-height: 1.65; }
+        @media (max-width: 760px) { .shop-guide { padding: 0 5% 48px; } .shop-faq { grid-template-columns: 1fr; gap: 12px; } .shop-faq > div { padding: 20px; } }
+    </style>
 </head>
 <body style="background: var(--bg); color: var(--text); padding-top: 32px;">
 
