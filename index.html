@@ -158,9 +158,9 @@ footer .footer-social-link:hover,footer .footer-social-link:focus-visible{backgr
 }
 
 @media(min-width:651px){
- /* Keep the artwork at natural width and extend its layer so the lower edge can fade out before it ends. */
- .world-art.art-one{height:100svh!important;background-image:linear-gradient(90deg,#08080946,#08080921 60%,#08080956),url('/assets/follow-the-spark/anime-scene-01.webp')!important;background-size:100% 100%,100% auto!important;background-position:center top,center top!important;mask-image:linear-gradient(to bottom,#000 0%,#000 54%,#000000d4 64%,#00000080 73%,transparent 80%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 54%,#000000d4 64%,#00000080 73%,transparent 80%)!important}
- .world-art.art-one + .painted-water-flow{height:100svh!important;mask-image:linear-gradient(to bottom,#000 0%,#000 54%,#000000d4 64%,#00000080 73%,transparent 80%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 54%,#000000d4 64%,#00000080 73%,transparent 80%)!important}
+ /* Fade the natural-width 16:9 artwork over its last ~220px, so the background dissolves exactly where the image ends at any desktop viewport height. */
+ .world-art.art-one{height:calc(56.25vw + 220px)!important;background-image:linear-gradient(90deg,#08080946,#08080921 60%,#08080956),url('/assets/follow-the-spark/anime-scene-01.webp')!important;background-size:100% 100%,100% auto!important;background-position:center top,center top!important;mask-image:linear-gradient(to bottom,#000 0px,#000 calc(56.25vw - 220px),#000000b8 calc(56.25vw - 145px),#00000058 calc(56.25vw - 65px),transparent 56.25vw)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0px,#000 calc(56.25vw - 220px),#000000b8 calc(56.25vw - 145px),#00000058 calc(56.25vw - 65px),transparent 56.25vw)!important}
+ .world-art.art-one + .painted-water-flow{height:calc(56.25vw + 220px)!important;mask-image:linear-gradient(to bottom,#000 0px,#000 calc(56.25vw - 220px),#000000b8 calc(56.25vw - 145px),#00000058 calc(56.25vw - 65px),transparent 56.25vw)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0px,#000 calc(56.25vw - 220px),#000000b8 calc(56.25vw - 145px),#00000058 calc(56.25vw - 65px),transparent 56.25vw)!important}
 }
 </style><style id="mobile-home-fit">
 @media(max-width:650px){
