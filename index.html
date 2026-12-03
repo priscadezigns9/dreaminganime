@@ -158,9 +158,9 @@ footer .footer-social-link:hover,footer .footer-social-link:focus-visible{backgr
 }
 
 @media(min-width:651px){
- /* A viewport-height fade keeps the scenic layer from ending as a visible stripe over the following content. */
- .world::before{content:"";position:absolute;inset:0 0 auto;height:100svh;z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent 50%,rgba(16,15,19,.18) 65%,rgba(16,15,19,.58) 82%,#100f13 100%)}
- .world-art.art-one,.world-art.art-one + .painted-water-flow{mask-image:linear-gradient(to bottom,#000 0%,#000 58%,#000000d4 70%,#00000080 84%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,#000000d4 70%,#00000080 84%,transparent 100%)!important}
+ /* Blend directly over the art so its lower edge dissolves into the black merchandising section. */
+ .world-art.art-one{background-image:linear-gradient(to bottom,transparent 0%,transparent 55%,rgba(16,15,19,.24) 70%,rgba(16,15,19,.68) 86%,#100f13 100%),linear-gradient(90deg,#08080946,#08080921 60%,#08080956),url('/assets/follow-the-spark/anime-scene-01.webp')!important;background-size:100% 100%,100% 100%,100% auto!important;background-position:center top,center top,center top!important}
+ .world-art.art-one + .painted-water-flow{mask-image:linear-gradient(to bottom,#000 0%,#000 58%,#000000d4 70%,#00000080 84%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,#000000d4 70%,#00000080 84%,transparent 100%)!important}
 }
 </style><style id="mobile-home-fit">
 @media(max-width:650px){
