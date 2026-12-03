@@ -123,6 +123,8 @@ footer .footer-social-link:hover,footer .footer-social-link:focus-visible{backgr
 .world-art.art-two,.art-two + .painted-water-flow{top:calc(19% - 76vh + 174.8px)!important;top:calc(19% - 76svh + 174.8px)!important;height:23%!important}
 }
 </style><style id="ending-mimi-background-fit">
+/* Fit every scene artwork to the same viewport width instead of cover-cropping it. The water renderer reads this same crop. */
+.world-art.art-one,.world-art.art-two,.world-art.art-three,.world-art.art-four{background-size:100% auto!important;background-position:center center!important}
 /* Extend the preceding scene and its matching water overlay to bridge the gap before the final scene. */
 .world-art.art-four,.art-four + .painted-water-flow{height:max(23%,calc(43% - 36.25vw))!important}
 /* Keep the last scene at the source artwork's 16:9 ratio: full Mimi, no separate image layer, and a matching animated-water canvas. */
