@@ -158,6 +158,8 @@ footer .footer-social-link:hover,footer .footer-social-link:focus-visible{backgr
 }
 
 @media(min-width:651px){
+ /* A viewport-height fade keeps the scenic layer from ending as a visible stripe over the following content. */
+ .world::before{content:"";position:absolute;inset:0 0 auto;height:100svh;z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent 50%,rgba(16,15,19,.18) 65%,rgba(16,15,19,.58) 82%,#100f13 100%)}
  .world-art.art-one,.world-art.art-one + .painted-water-flow{mask-image:linear-gradient(to bottom,#000 0%,#000 58%,#000000d4 70%,#00000080 84%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,#000000d4 70%,#00000080 84%,transparent 100%)!important}
 }
 </style><style id="mobile-home-fit">
