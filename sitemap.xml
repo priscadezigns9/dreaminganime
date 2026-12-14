@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://dreaminganime.com/</loc>
-<lastmod>2026-10-17</lastmod>
+<lastmod>2026-12-14</lastmod>
 <changefreq>daily</changefreq>
 <priority>1.0</priority>
 </url>
@@ -803,7 +803,7 @@
 </url>
 <url>
 <loc>https://dreaminganime.com/character-of-the-week/archive.html</loc>
-<lastmod>2026-10-17</lastmod>
+<lastmod>2026-12-14</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
@@ -1718,4 +1718,5 @@
 <url><loc>https://dreaminganime.com/review/Tower-of-God/season-2.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dreaminganime.com/blog/weekly-anime-news-december-12-2026.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dreaminganime.com/review/Boarding-School-Juliet/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://dreaminganime.com/character-of-the-week/lance-crown.html</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
