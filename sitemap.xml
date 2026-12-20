@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
@@ -12,7 +13,6 @@
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
-
 <url>
 <loc>https://dreaminganime.com/blog/</loc>
 <lastmod>2026-11-28</lastmod>
@@ -404,7 +404,6 @@
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
-
 <url>
 <loc>https://dreaminganime.com/review/86-EIGHTY-SIX/</loc>
 <lastmod>2026-10-17</lastmod>
@@ -1695,12 +1694,12 @@
 <url>
 <loc>https://dreaminganime.com/review/Uglymug-Epicfighter/</loc>
 </url>
-  <url>
-    <loc>https://dreaminganime.com/news/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.7</priority>
-  </url>
+<url>
+<loc>https://dreaminganime.com/news/</loc>
+<lastmod>2026-12-02</lastmod>
+<changefreq>hourly</changefreq>
+<priority>0.7</priority>
+</url>
 <url>
 <loc>https://dreaminganime.com/review/The-Ramparts-of-Ice-Season-1/</loc>
 <lastmod>2026-12-05</lastmod>
@@ -1713,10 +1712,10 @@
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
-<url><loc>https://dreaminganime.com/blog/weekly-anime-news-december-5-2026.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url<url><loc>https://dreaminganime.com/review/The-Beginning-After-the-End-Season-1/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://dreaminganime.com/blog/weekly-anime-news-december-5-2026.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://dreaminganime.com/review/The-Beginning-After-the-End-Season-1/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dreaminganime.com/review/The-Beginning-After-the-End-Season-2/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dreaminganime.com/review/Tower-of-God/season-2.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dreaminganime.com/blog/weekly-anime-news-december-12-2026.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dreaminganime.com/review/Boarding-School-Juliet/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dreaminganime.com/character-of-the-week/lance-crown.html</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://dreaminganime.com/blog/weekly-anime-news-december-19-2026.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url></urlset>
+<url><loc>https://dreaminganime.com/blog/weekly-anime-news-december-19-2026.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url><url><loc>https://dreaminganime.com/character-of-the-week/genichi-sojo.html</loc><lastmod>2026-12-20</lastmod></url></urlset>
