@@ -4,8 +4,15 @@
     "url": "https://www.animenewsnetwork.com/",
     "feed_url": "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"
   },
-  "updated_at": "2026-12-23T23:09:35.812801Z",
+  "updated_at": "2026-12-24T03:24:48.414125Z",
   "items": [
+    {
+      "title": "Good Smile Company's The God of Combined Series Gets 2nd TV Anime in 2027",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-23/good-smile-company-the-god-of-combined-series-gets-2nd-tv-anime-in-2027/.245185",
+      "summary": "Final episode of 1st TV anime, Dandivine , aired on Thursday",
+      "published_at": "2026-12-24T00:18:25Z",
+      "category": "Anime"
+    },
     {
       "title": "North American Anime, Manga Releases, December 20-26",
       "url": "https://www.animenewsnetwork.com/news/2026-12-23/north-american-anime-manga-releases-december-20-26/.245104",
@@ -123,13 +130,6 @@
       "url": "https://www.animenewsnetwork.com/news/2026-12-22/aikatsu-stars-10th-anniversary-film-casts-anna-nagase/.245128",
       "summary": "Nagase voices new character Spica",
       "published_at": "2026-12-22T19:00:00Z",
-      "category": "Anime"
-    },
-    {
-      "title": "Aoharu Once More Light Anime's 2nd Teaser Promo Video Reveals Ending Theme Song",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-22/aoharu-once-more-light-anime-2nd-teaser-promo-video-reveals-ending-theme-song/.245132",
-      "summary": "Main voice actors Tasuku Kaito, Kazuki Ura perform ending theme by music producer Tonbi",
-      "published_at": "2026-12-22T18:00:05Z",
       "category": "Anime"
     }
   ]
