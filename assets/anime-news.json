@@ -4,8 +4,22 @@
     "url": "https://www.animenewsnetwork.com/",
     "feed_url": "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"
   },
-  "updated_at": "2026-12-24T23:32:50.971266Z",
+  "updated_at": "2026-12-25T06:18:57.978282Z",
   "items": [
+    {
+      "title": "Promise Me the Spotlight Anime Streams 1st Promo Video",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-24/promise-me-the-spotlight-anime-streams-1st-promo-video/.245196",
+      "summary": "Haruna Mikawa, Taihi Kimura, Mai Kanno, Yukari Anzai star in studio Team TillDawn's anime",
+      "published_at": "2026-12-25T03:00:00Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Otaku Vampire's Love Bite Anime Casts Kana Ichinose",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-24/otaku-vampire-love-bite-anime-casts-kana-ichinose/.245210",
+      "summary": "Ichinose plays protagonist Hina Arukado",
+      "published_at": "2026-12-25T01:07:47Z",
+      "category": "Anime"
+    },
     {
       "title": "Arcanadea TV Anime's Main Promotional Video Previews Theme Songs",
       "url": "https://www.animenewsnetwork.com/news/2026-12-24/arcanadea-tv-anime-main-promotional-video-previews-theme-songs/.245202",
@@ -116,20 +130,6 @@
       "url": "https://www.animenewsnetwork.com/news/2026-12-23/latair-the-earth-anime-gets-2nd-season/.245165",
       "summary": "1st season cast members Yukari Tamura, Reo Tanie return as Latair, Kanade, respectively",
       "published_at": "2026-12-23T15:38:51Z",
-      "category": "Anime"
-    },
-    {
-      "title": "Sekiro: No Defeat TV Anime's New Video Reveals Opening Song, January 6 Debut",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-23/sekiro-no-defeat-tv-anime-new-video-reveals-opening-song-january-6-debut/.245139",
-      "summary": "Staff also apologizes for being unclear on how earlier film is compilation of TV version",
-      "published_at": "2026-12-23T10:05:17Z",
-      "category": "Anime"
-    },
-    {
-      "title": "From Far Away Anime's New Video Reveals 2nd Part's Theme Songs",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-23/from-far-away-anime-new-video-reveals-2nd-part-theme-songs/.245162",
-      "summary": "ONE N' ONLY perform the new opening song \"Light the Dark,\" CROWN HEAD perform new ending song \"Hanarenaide\"",
-      "published_at": "2026-12-23T09:36:41Z",
       "category": "Anime"
     }
   ]
