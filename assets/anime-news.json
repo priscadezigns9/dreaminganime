@@ -4,8 +4,15 @@
     "url": "https://www.animenewsnetwork.com/",
     "feed_url": "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"
   },
-  "updated_at": "2026-12-26T14:57:07.201502Z",
+  "updated_at": "2026-12-26T19:26:59.382346Z",
   "items": [
+    {
+      "title": "Black Clover Anime Gets 'Final Season'",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-26/black-clover-anime-gets-final-season/.245241",
+      "summary": "Announced after season 2's finale",
+      "published_at": "2026-12-26T15:14:27Z",
+      "category": "Anime"
+    },
     {
       "title": "A Tale of the Secret Saint Anime Gets 2nd Season",
       "url": "https://www.animenewsnetwork.com/news/2026-12-26/a-tale-of-the-secret-saint-anime-gets-2nd-season/.245238",
@@ -123,13 +130,6 @@
       "url": "https://www.animenewsnetwork.com/news/2026-12-23/good-smile-company-the-god-of-combined-series-gets-2nd-tv-anime-in-2027/.245185",
       "summary": "Final episode of 1st TV anime, Dandivine , aired on Thursday",
       "published_at": "2026-12-24T00:18:25Z",
-      "category": "Anime"
-    },
-    {
-      "title": "North American Anime, Manga Releases, December 20-26",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-23/north-american-anime-manga-releases-december-20-26/.245104",
-      "summary": "Kaguya-sama: Love is War -Stairway to Adulthood-, CITY The Animation anime; I Want to Hold Aono-kun So Badly I Could Die, The Legendary Witch is Reborn as an Oppressed Princess manga ship",
-      "published_at": "2026-12-23T22:00:00Z",
       "category": "Anime"
     }
   ]
