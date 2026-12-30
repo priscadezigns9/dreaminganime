@@ -4,27 +4,20 @@
     "url": "https://www.animenewsnetwork.com/",
     "feed_url": "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"
   },
-  "updated_at": "2026-12-30T17:43:57.214389Z",
+  "updated_at": "2026-12-30T23:42:59.236348Z",
   "items": [
+    {
+      "title": "North American Anime, Manga Releases, December 27-January 2",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-30/north-american-anime-manga-releases-december-27-january-2/.245310",
+      "summary": "A Couple Drifting in the Wind, Ichi the Killer manga ship",
+      "published_at": "2026-12-30T22:00:00Z",
+      "category": "Anime"
+    },
     {
       "title": "The Apothecary Diaries Anime Film Drops to #3, Chiikawa Anime Film Stays at #4",
       "url": "https://www.animenewsnetwork.com/news/2026-12-28/the-apothecary-diaries-anime-film-drops-to-no.3-chiikawa-anime-film-stays-at-no.4/.245129",
       "summary": "Godzilla Minus Zero drops to #6, The Witch on the Holy Night anime film to #9",
       "published_at": "2026-12-28T22:00:00Z",
-      "category": "Anime"
-    },
-    {
-      "title": "Monster Strike's Mera×Death: Shinigami to Boku no Ijō na Koi Anime Streams 1st 2 Episodes Early on YouTube",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-28/monster-strike-mera-death-shinigami-to-boku-no-ijo-na-koi-anime-streams-1st-2-episodes-early-on-/.245304",
-      "summary": "1st 2 episodes stream on Tuesday ahead of series' debut on January 5",
-      "published_at": "2026-12-28T21:04:05Z",
-      "category": "Anime"
-    },
-    {
-      "title": "HIDIVE to Stream Tsugumi Project Anime",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-28/hidive-to-stream-tsugumi-project-anime/.245306",
-      "summary": "Anime debuts on January 7",
-      "published_at": "2026-12-28T19:15:01Z",
       "category": "Anime"
     }
   ]
