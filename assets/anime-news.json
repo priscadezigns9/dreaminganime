@@ -4,20 +4,27 @@
     "url": "https://www.animenewsnetwork.com/",
     "feed_url": "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"
   },
-  "updated_at": "2026-12-31T06:40:31.828250Z",
+  "updated_at": "2026-12-31T15:23:18.876812Z",
   "items": [
+    {
+      "title": "'Jack-of-All-Trades, Party of None' Anime's 2nd Season Debuts in July 2027",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-31/jack-of-all-trades-party-of-none-anime-2nd-season-debuts-in-july-2027/.245357",
+      "summary": "Teaser visual, returning staff revealed",
+      "published_at": "2026-12-31T15:00:00Z",
+      "category": "Anime"
+    },
+    {
+      "title": "Monogatari Off & Monster Season Anime Gets New 'Yoimonogatari' Episode",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-31/monogatari-off-and-monster-season-anime-gets-new-yoimonogatari-episode/.245351",
+      "summary": "\"Yoimonogatari: Mayoi Snail\" unveils teaser trailer",
+      "published_at": "2026-12-31T13:00:00Z",
+      "category": "Anime"
+    },
     {
       "title": "North American Anime, Manga Releases, December 27-January 2",
       "url": "https://www.animenewsnetwork.com/news/2026-12-30/north-american-anime-manga-releases-december-27-january-2/.245310",
       "summary": "A Couple Drifting in the Wind, Ichi the Killer manga ship",
       "published_at": "2026-12-30T22:00:00Z",
-      "category": "Anime"
-    },
-    {
-      "title": "The Apothecary Diaries Anime Film Drops to #3, Chiikawa Anime Film Stays at #4",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-28/the-apothecary-diaries-anime-film-drops-to-no.3-chiikawa-anime-film-stays-at-no.4/.245129",
-      "summary": "Godzilla Minus Zero drops to #6, The Witch on the Holy Night anime film to #9",
-      "published_at": "2026-12-28T22:00:00Z",
       "category": "Anime"
     }
   ]
